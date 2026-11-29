@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/luxury.css';
+import '../styles/type.css';
 import { SITE, NAV, SOCIAL } from '../consts';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
@@ -54,7 +55,7 @@ const path = Astro.url.pathname;
     <meta property="og:site_name" content={SITE.name} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&family=Cinzel:wght@500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Noto+Serif+Hebrew:wght@400;500;600;700&family=Cinzel:wght@500;600&display=swap" rel="stylesheet" />
     {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>
