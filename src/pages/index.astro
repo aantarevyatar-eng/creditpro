@@ -7,6 +7,7 @@ import { SERVICES } from '../data/services';
 import { faqSchema } from '../lib/schema';
 import { getCollection } from 'astro:content';
 import Icon from '../components/Icon.astro';
+import CtaStrip from '../components/CtaStrip.astro';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf())
@@ -58,7 +59,7 @@ const faq = [
       </div>
       <div class="grid grid-2">
         <p class="pain card">ההחזרים החודשיים על ההלוואות אוכלים את רוב המשכורת</p>
-        <p class="pain card">הבנק סירב לתת הלוואה או הציע ריבית גבוהה במיוחד</p>
+        <p class="pain card">הבנק אמר "יש לך BDI שלילי" וסירב לתת הלוואה</p>
         <p class="pain card">החשבון מוגבל או שיש תיקים בהוצאה לפועל</p>
         <p class="pain card">העסק צריך מימון ואין יודעים מאיפה להתחיל</p>
       </div>
@@ -71,7 +72,7 @@ const faq = [
         <p class="eyebrow">השירותים שלנו</p>
         <h2>איך אנחנו יכולים לעזור</h2>
       </div>
-      <div class="grid grid-4">
+      <div class="grid grid-services">
         {SERVICES.map((s) => (
           <a class="card" href={`/services/${s.slug}/`}>
             <div class="card-icon"><Icon name={s.icon} size={28} /></div>
@@ -83,6 +84,8 @@ const faq = [
       </div>
     </div>
   </section>
+
+  <CtaStrip heading="נדחיתם בבנק? רוצים להבין מה כתוב בדוח האשראי שלכם?" text="נבדוק איתכם את הדוח ונסביר מה משפיע על הדירוג ומה אפשר לשפר." />
 
   <section class="section">
     <div class="container">
@@ -96,6 +99,9 @@ const faq = [
         <div class="card step"><h3>תוכנית פעולה</h3><p>מציגים פתרון ברור עם מספרים – לפני שמתחילים.</p></div>
         <div class="card step"><h3>ביצוע וליווי</h3><p>פועלים מול הבנקים והנושים ומלווים עד הסוף.</p></div>
       </div>
+      <p style="text-align:center;margin-top:28px">
+        בלי הבטחות שווא, עם מחיר שקוף מראש – <a href="/commitments/">קראו את ההתחייבויות שלנו</a>.
+      </p>
     </div>
   </section>
 

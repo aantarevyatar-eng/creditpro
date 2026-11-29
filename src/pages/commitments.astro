@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaStrip from '../components/CtaStrip.astro';
+import { SITE } from '../consts';
+import { breadcrumbSchema } from '../lib/schema';
+
+// TODO: לעבור על הסעיפים ולוודא שכל אחד מהם נכון לגבי העסק שלך
+const COMMITMENTS = [
+  { icon: 'check', title: 'שיחת היכרות ללא עלות', text: 'השיחה הראשונה חינם וללא התחייבות. נבין את המצב ונגיד בכנות אם ואיך אפשר לעזור.' },
+  { icon: 'alert', title: 'בלי הבטחות שווא', text: 'לא נבטיח "מחיקה", אישור הלוואה או תוצאה שלא תלויה בנו. נגיד מה ריאלי – גם כשזה פחות נעים לשמוע.' },
+  { icon: 'calc', title: 'שקיפות מלאה במחיר', text: 'לפני שמתחילים תקבלו הצעה כתובה וברורה: מה כלול, כמה זה עולה ומתי משלמים. בלי הפתעות בדרך.' },
+  { icon: 'lock', title: 'דיסקרטיות ושמירה על המידע', text: 'המידע הפיננסי שלכם נשמר בסודיות, משמש רק לטיפול בתיק ולא מועבר לאף גורם ללא הסכמתכם.' },
+  { icon: 'clock', title: 'זמינות ועדכונים', text: 'נחזור לכל פנייה בהקדם, ונעדכן אתכם באופן שוטף על כל התקדמות בתיק – בלי שתצטרכו לרדוף אחרינו.' },
+  { icon: 'shield', title: 'פעולה בדרך חוקית בלבד', text: 'אנחנו פועלים רק בדרכים שהחוק מאפשר. בבדיקת דוח אשראי אנחנו מסבירים ומכוונים – לא מבטיחים מחיקה או שינוי בדירוג.' },
+] as const;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `ההתחייבויות של ${SITE.name}`,
+  about: { '@id': `${SITE.url}/#business` },
+  hasPart: COMMITMENTS.map((c) => ({ '@type': 'CreativeWork', name: c.title, text: c.text })),
+};
+---
+<Base
+  title="ההתחייבויות שלנו"
+  description={`אמנת השירות של ${SITE.name}: שקיפות במחיר, בלי הבטחות שווא, דיסקרטיות מלאה ופעולה בדרך חוקית בלבד.`}
+  schema={[schema, breadcrumbSchema([{ name: 'בית', path: '/' }, { name: 'ההתחייבויות שלנו', path: '/commitments/' }])]}
+>
+  <header class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="פירורי לחם"><a href="/">בית</a> / ההתחייבויות שלנו</nav>
+      <h1>ההתחייבויות שלנו</h1>
+      <p>בתחום שיש בו לא מעט הבטחות גדולות – אלה הדברים שאנחנו מתחייבים אליהם, בכתב.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container grid grid-3 commit-grid">
+      {COMMITMENTS.map((c) => (
+        <div class="card commit">
+          <h3><Icon name={c.icon} size={26} /> {c.title}</h3>
+          <p>{c.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <CtaStrip heading="רוצים לבדוק את המצב שלכם?" text="שיחת היכרות ללא עלות וללא התחייבות." />
+</Base>

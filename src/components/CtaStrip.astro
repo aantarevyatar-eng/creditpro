@@ -1,0 +1,19 @@
+---
+// פס קריאה לפעולה באמצע עמוד
+import { SITE } from '../consts';
+import Icon from './Icon.astro';
+interface Props { heading: string; text?: string }
+const { heading, text } = Astro.props;
+---
+<aside class="cta-strip">
+  <div class="container cta-strip-inner">
+    <div>
+      <strong>{heading}</strong>
+      {text && <span>{text}</span>}
+    </div>
+    <div class="cta-strip-actions">
+      <a class="btn" href={`tel:${SITE.phone}`}><Icon name="phone" size={18} /> {SITE.phone}</a>
+      <a class="btn btn-ghost" href="/contact/">השאירו פרטים</a>
+    </div>
+  </div>
+</aside>

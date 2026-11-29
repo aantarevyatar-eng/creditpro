@@ -1,6 +1,5 @@
 ---
 import { SITE } from '../consts';
-import { SERVICES } from '../data/services';
 interface Props { heading?: string }
 const { heading = 'בדיקת מצב ראשונית – ללא עלות' } = Astro.props;
 ---
@@ -17,7 +16,11 @@ const { heading = 'בדיקת מצב ראשונית – ללא עלות' } = Ast
   <div class="field">
     <label for="lf-topic">במה אפשר לעזור?</label>
     <select id="lf-topic" name="topic">
-      {SERVICES.map((s) => <option>{s.title}</option>)}
+      {/* הערכים חייבים להתאים לנושאים שה-CRM מכיר */}
+      <option value="שיפור דירוג אשראי">BDI שלילי / שיפור דירוג אשראי</option>
+      <option>איחוד הלוואות</option>
+      <option>הסדרי חובות</option>
+      <option>אשראי לעסקים</option>
       <option>משהו אחר</option>
     </select>
   </div>

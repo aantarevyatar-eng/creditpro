@@ -107,6 +107,30 @@ a.card:hover { transform: translateY(-3px); }
 .calc-teaser-icon { flex: none; width: 72px; height: 72px; border-radius: 18px; background: var(--navy); color: var(--gold); display: grid; place-items: center; }
 @media (max-width: 720px) { .calc-teaser { flex-direction: column; text-align: center; } .calc-teaser .btn { margin: 0; } }
 
+/* Mid-page CTA strip */
+.cta-strip { background: var(--navy); color: #fff; padding: 28px 0; }
+.cta-strip-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.cta-strip strong { display: block; font-size: 1.35rem; }
+.cta-strip span { color: #c9d7e6; }
+.cta-strip-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.cta-strip .btn { display: inline-flex; align-items: center; gap: 8px; direction: rtl; }
+.btn-ghost { background: transparent; border: 2px solid rgba(255,255,255,.5); color: #fff; }
+.btn-ghost:hover { background: rgba(255,255,255,.1); }
+.grid-services { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+/* Top contact strip */
+.topbar { background: var(--navy); color: #c9d7e6; font-size: .88rem; }
+.topbar-inner { display: flex; gap: 22px; justify-content: flex-end; align-items: center; min-height: 34px; }
+.topbar a { color: #fff; text-decoration: none; }
+.topbar span, .topbar a { display: inline-flex; align-items: center; gap: 6px; }
+.topbar svg { color: var(--gold); }
+@media (max-width: 720px) { .topbar { display: none; } }
+
+/* Commitments */
+.commit-grid { counter-reset: c; }
+.commit h3 { display: flex; align-items: center; gap: 10px; margin-top: 0; }
+.commit h3 svg { color: var(--green-dark); flex: none; }
+
 /* Mobile sticky contact bar */
 .mobile-bar { display: none; }
 @media (max-width: 720px) {
