@@ -49,6 +49,8 @@ const { heading = 'בדיקת מצב ראשונית – ללא עלות' } = Ast
         utm_source: params.get('utm_source') || '',
         utm_medium: params.get('utm_medium') || '',
         utm_campaign: params.get('utm_campaign') || '',
+        utm_content: params.get('utm_content') || '',
+        utm_term: params.get('utm_term') || '',
       };
       btn.disabled = true;
       status.textContent = 'שולח...';
@@ -58,6 +60,12 @@ const { heading = 'בדיקת מצב ראשונית – ללא עלות' } = Ast
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(lead),
         });
+        if (res.status === 422) {
+          // שגיאת אימות מה-CRM – הודעות בעברית שאפשר להציג לגולש
+          const data = await res.json().catch(() => ({}));
+          status.textContent = Object.values(data.fields || {}).join(' · ') || 'נא לבדוק את הפרטים ולנסות שוב.';
+          return;
+        }
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
         status.textContent = 'תודה! קיבלנו את הפרטים ונחזור אליכם בהקדם.';
