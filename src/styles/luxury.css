@@ -1,0 +1,107 @@
+/* ===================================================================
+   LUXURY THEME – black marble & champagne gold (from the brand image)
+   Loaded after global.css and overrides it.
+   =================================================================== */
+:root {
+  --navy: #121214; --navy-2: #1c1c1f; --ink: #1f1d1a; --muted: #6d665b;
+  --green: #b8924f; --green-dark: #8a6a33; --gold: #d9b874; --mint: #f3ebdb;
+  --bg: #f8f5ee; --bg-soft: #efe9dd; --line: #e2d8c4;
+  --gold-grad: linear-gradient(135deg, #f6e7c1 0%, #d9b874 40%, #b08a48 70%, #8f6d34 100%);
+  --gold-text: linear-gradient(180deg, #fbefd2 0%, #e2c385 45%, #b48f4d 100%);
+  --night: #0b0b0c; --night-2: #141416;
+  --marble:
+    radial-gradient(ellipse 90% 60% at 15% 20%, rgba(255,255,255,.035), transparent 60%),
+    linear-gradient(115deg, transparent 38%, rgba(255,255,255,.05) 40%, transparent 42%),
+    linear-gradient(70deg, transparent 62%, rgba(255,255,255,.035) 63%, transparent 64.5%),
+    linear-gradient(150deg, transparent 20%, rgba(255,255,255,.03) 21%, transparent 22%),
+    linear-gradient(180deg, #121214 0%, #0b0b0c 100%);
+}
+h1, h2, h3, .hx-title, .hx-sub { font-family: 'Frank Ruhl Libre', 'Heebo', serif; }
+h2 { font-weight: 700; letter-spacing: 0; }
+h1, h2, h3 { color: #17150f; }
+a { color: var(--green-dark); }
+.eyebrow { color: var(--green-dark); letter-spacing: .08em; font-weight: 700; }
+
+/* Buttons: gold */
+.btn { background: var(--gold-grad); color: #17130b; box-shadow: 0 8px 24px rgba(176,138,72,.28); }
+.btn:hover { background: linear-gradient(135deg, #fbefd2, #e0c27f 45%, #b8924f); color: #17130b; }
+.btn-ghost, .btn-outline, .btn-ring { background: transparent; color: #f3e6c8; border: 1.5px solid rgba(217,184,116,.6); box-shadow: none; }
+
+/* Header */
+.site-header { background: rgba(11,11,12,.92); border-bottom: 1px solid rgba(217,184,116,.18); }
+.site-header.overlay { background: transparent; border-bottom-color: rgba(217,184,116,.12); }
+.site-header .nav a { color: #e9e1cf; font-weight: 500; }
+.site-header .nav a:hover, .site-header .nav a[aria-current='page'] { color: var(--gold); }
+.logo { gap: 12px; }
+.logo-text > span { font-family: 'Frank Ruhl Libre', serif; font-size: 1.4rem; font-weight: 700; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.logo-text small { font-family: 'Cinzel', serif; letter-spacing: .28em; color: #b9a57c; font-size: .62rem; }
+.site-header .header-cta { background: transparent; color: #f3e6c8; border: 1.5px solid rgba(217,184,116,.7); box-shadow: none; }
+.site-header .header-cta:hover { background: rgba(217,184,116,.12); color: #fff; }
+
+/* Hero: black marble */
+.hero.hero-x { background: radial-gradient(ellipse 55% 60% at 22% 45%, rgba(217,184,116,.14), transparent 65%), radial-gradient(ellipse 40% 50% at 90% 0%, rgba(255,214,150,.10), transparent 60%), var(--marble); }
+.hx-title { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 900; letter-spacing: -0.01em; }
+.hx-sub { color: #efe5cf; font-weight: 500; }
+.hx-lead { color: #b7ad9b; }
+.hx-primary { background: var(--gold-grad); color: #17130b; text-shadow: none; box-shadow: 0 0 0 5px rgba(217,184,116,.16), 0 0 0 10px rgba(217,184,116,.06), 0 12px 40px rgba(217,184,116,.35); }
+.hx-primary:hover { background: linear-gradient(135deg, #fbefd2, #e0c27f 45%, #b8924f); }
+.hx-secondary { background: rgba(11,11,12,.6); color: #f3e6c8; border: 1.5px solid rgba(217,184,116,.5); box-shadow: 0 0 0 5px rgba(217,184,116,.06); }
+.hx-secondary:hover { background: rgba(217,184,116,.1); color: #fff; }
+.hero-x .quick-row { border-color: rgba(217,184,116,.55); background: rgba(8,8,9,.6); }
+.quick-label { color: var(--gold); }
+.quick-label svg { color: #e9dcc0; }
+.hero-x .quick-row .btn { background: var(--gold-grad); color: #17130b; }
+.quick-consent a { color: var(--gold); }
+
+/* Emblem panel (replaces the chart screen) */
+.hx-visual.lux-emblem { -webkit-mask-image: none; mask-image: none; perspective: none;
+  top: 140px; inset-inline-end: 6%; width: 470px; max-width: 40%;
+  padding: 40px 32px 36px; border-radius: 28px; text-align: center; color: #e9dcc0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(217,184,116,.14), transparent 60%), var(--marble);
+  border: 1px solid rgba(217,184,116,.28); box-shadow: 0 40px 90px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.04); }
+.emb-mono { display: flex; justify-content: center; filter: drop-shadow(0 0 30px rgba(217,184,116,.25)); }
+.emb-mono svg rect { fill: transparent; stroke: transparent; }
+.emb-word { font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 600; letter-spacing: .06em; margin-top: 4px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; direction: ltr; }
+.emb-rule { height: 1px; margin: 12px auto; width: 88%; background: linear-gradient(90deg, transparent, #d9b874, transparent); }
+.emb-tag { font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: .3em; color: #cdb98e; direction: ltr; }
+.emb-feats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 28px 0 26px; }
+.emb-feats > div { display: grid; justify-items: center; gap: 10px; padding: 0 8px; font-size: .95rem; line-height: 1.35; color: #e9dcc0; }
+.emb-feats > div + div { border-inline-start: 1px solid rgba(217,184,116,.35); }
+.emb-feats svg { color: var(--gold); }
+.emb-pill { display: inline-block; padding: 10px 34px; border: 1.5px solid rgba(217,184,116,.8); border-radius: 999px; color: #f3e6c8; font-family: 'Frank Ruhl Libre', serif; font-size: 1.25rem; box-shadow: 0 0 24px rgba(217,184,116,.25), inset 0 0 18px rgba(217,184,116,.08); }
+
+/* Light sections: ivory with gold accents */
+.card { border-color: var(--line); }
+.card-icon { background: #17150f; color: var(--gold); }
+.services-panel { background: linear-gradient(180deg, #f3ecdd, #ece3cf); border: 1px solid var(--line); }
+.step::before { background: var(--gold-grad); color: #17130b; }
+.tldr { background: #f6efdf; border-color: #e3cf9f; }
+.tldr strong { color: var(--green-dark); }
+.form-card .btn, .lead-band .btn { color: #17130b; }
+
+/* Dark bands: marble + gold */
+.cta-strip, .cta-band, .site-footer { background: var(--marble); }
+.cta-strip strong, .cta-band h2 { font-family: 'Frank Ruhl Libre', serif; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cta-strip span, .cta-band p { color: #bdb3a1; }
+.site-footer { color: #b7ad9b; border-top: 1px solid rgba(217,184,116,.2); }
+.site-footer a { color: #ecdcb8; }
+.footer-h { color: var(--gold); }
+.disclaimer { border-top-color: rgba(217,184,116,.18); }
+
+/* Inner page headers: black marble + gold title */
+.page-head { background: var(--marble); border-bottom: 1px solid rgba(217,184,116,.2); }
+.page-head h1 { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.page-head p, .breadcrumbs, .breadcrumbs a, .page-head .meta { color: #b7ad9b; }
+.page-head .meta a { color: var(--gold); }
+
+/* Numbers visual in gold */
+.numbers-visual { background: var(--marble); border: 1px solid rgba(217,184,116,.25); }
+.ui-card.after .ui-bar i { background: var(--gold-grad); }
+.ui-badge { background: var(--gold-grad); color: #17130b; }
+
+/* Mobile bar */
+.mobile-bar .mb-call { background: var(--gold-grad); color: #17130b; }
+.mobile-bar .mb-wa { background: #111; color: #e9dcc0; border-inline-start: 1px solid rgba(217,184,116,.3); }
+
+@media (max-width: 1100px) { .hx-visual.lux-emblem { display: none; } }
+.hx-title { background: linear-gradient(180deg, #fff3d6 0%, #ecd29a 40%, #c49a55 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }

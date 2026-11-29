@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/luxury.css';
 import { SITE, NAV, SOCIAL } from '../consts';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
@@ -53,7 +54,7 @@ const path = Astro.url.pathname;
     <meta property="og:site_name" content={SITE.name} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&family=Cinzel:wght@500;600&display=swap" rel="stylesheet" />
     {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>
@@ -62,7 +63,7 @@ const path = Astro.url.pathname;
       <div class="container header-inner">
         <a href="/" class="logo" aria-label={`${SITE.name} – דף הבית`}>
           <Logo />
-          <span class="logo-text"><span>{SITE.name}</span><small>ייעוץ אשראי חכם, החלטות נכונות</small></span>
+          <span class="logo-text"><span>{SITE.name}</span><small>CREDIT PREMIUM</small></span>
         </a>
         <nav aria-label="ניווט ראשי">
           <ul class="nav">
