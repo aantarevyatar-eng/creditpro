@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../consts';
+import Icon from './Icon.astro';
 interface Props { heading?: string; inline?: boolean }
 const { heading = 'בדיקת מצב ראשונית – ללא עלות', inline = false } = Astro.props;
 const uid = 'lf' + Math.random().toString(36).slice(2, 7);
@@ -7,6 +8,7 @@ const uid = 'lf' + Math.random().toString(36).slice(2, 7);
 {inline ? (
 <form class="lead-form quick-form" data-wa={SITE.phoneIntl} aria-label="השאירו פרטים ונחזור אליכם">
   <div class="quick-row">
+    <span class="quick-label" aria-hidden="true"><Icon name="phone" size={20} /> <b>השאירו פרטים:</b></span>
     <label class="visually-hidden" for={`${uid}-name`}>שם</label>
     <input id={`${uid}-name`} name="name" required autocomplete="name" placeholder="שם" />
     <label class="visually-hidden" for={`${uid}-phone`}>טלפון</label>

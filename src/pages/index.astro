@@ -8,6 +8,7 @@ import { faqSchema } from '../lib/schema';
 import { getCollection } from 'astro:content';
 import Icon from '../components/Icon.astro';
 import CtaStrip from '../components/CtaStrip.astro';
+import HeroScreen from '../components/HeroScreen.astro';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf())
@@ -20,37 +21,19 @@ const faq = [
   { q: 'האם הפרטים שלי נשמרים בסודיות?', a: 'בהחלט. המידע משמש רק לטיפול בפנייה שלכם ולא מועבר לאף גורם ללא הסכמתכם.' },
 ];
 ---
-<Base title="דף הבית" schema={[faqSchema(faq)]}>
-  <section class="hero hero-dark">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <h1><span class="grad">חוזרים לשליטה</span><br />על הכסף שלכם</h1>
-        <p class="hero-sub">עם תוכנית ברורה ומספרים אמיתיים</p>
-        <p class="lead">איחוד הלוואות, פתרונות תשלום, הסדרי חובות ובדיקת דוח אשראי – בליווי אישי, ישירות מול היועץ.</p>
-        <div class="hero-actions">
-          <a class="btn btn-glow" href="#lead"><Icon name="check" size={18} /> לבדיקה ללא עלות</a>
-          <a class="btn btn-ring hide-mobile" href="/tools/loan-consolidation-calculator/"><Icon name="calc" size={18} /> למחשבון</a>
+<Base title="דף הבית" schema={[faqSchema(faq)]} overlayHeader>
+  <section class="hero hero-x">
+    <div class="hx-visual" aria-hidden="true"><HeroScreen /></div>
+    <div class="container hx-inner">
+      <div class="hx-copy">
+        <h1 class="hx-title">חוזרים לשליטה<br />על הכסף שלכם</h1>
+        <p class="hx-sub">עם תוכנית שמתאימה לכם</p>
+        <p class="hx-lead">איחוד הלוואות, פתרונות תשלום, הסדרי חובות ובדיקת דוח אשראי – במקום אחד.</p>
+        <div class="hx-actions">
+          <a class="btn hx-primary" href="#lead">לבדיקה ללא עלות <span aria-hidden="true">⇄</span></a>
+          <a class="btn hx-secondary" href="/tools/loan-consolidation-calculator/">למחשבון ההלוואות <Icon name="calc" size={18} /></a>
         </div>
         <LeadForm inline />
-        <ul class="trust-row">
-          <li><Icon name="check" size={18} /> ללא עלות וללא התחייבות</li>
-          <li><Icon name="lock" size={18} /> דיסקרטיות מלאה</li>
-          <li><Icon name="phone" size={18} /> ישירות מול היועץ</li>
-        </ul>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hv-card hv-main">
-          <div class="hv-head"><span>תמונת מצב</span><span class="hv-pill">דוגמה</span></div>
-          <div class="hv-row"><span>החזר חודשי היום</span><b>₪2,465</b></div>
-          <div class="hv-bar"><i style="width:100%;background:#ff6b81"></i></div>
-          <div class="hv-row"><span>אחרי איחוד</span><b class="up">₪1,908</b></div>
-          <div class="hv-bar"><i style="width:77%"></i></div>
-          <div class="hv-chart">
-            {[38, 52, 46, 60, 55, 70, 64, 78, 72, 88, 84, 96].map((h) => <span style={`height:${h}%`}></span>)}
-          </div>
-        </div>
-        <div class="hv-card hv-float hv-f1"><Icon name="trend" size={20} /><span><b dir="ltr">-23%</b><small>בהחזר החודשי</small></span></div>
-        <div class="hv-card hv-float hv-f2"><Icon name="shield" size={20} /><span><b>דוח אשראי</b><small>נבדק והוסבר</small></span></div>
       </div>
     </div>
   </section>

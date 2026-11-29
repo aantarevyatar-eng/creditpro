@@ -1,0 +1,68 @@
+---
+// מסך "דשבורד" מאויר בסגנון מסך מסחר – גרפים, נרות ועמודות. נתונים דטרמיניסטיים (לא אקראיים בכל בנייה).
+let seed = 7;
+const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+
+// נרות יפניים
+const candles: { x: number; o: number; c: number; h: number; l: number }[] = [];
+let price = 230;
+for (let i = 0; i < 42; i++) {
+  const o = price;
+  const c = o + (rnd() - 0.42) * 22;
+  const h = Math.min(o, c) - rnd() * 10;
+  const l = Math.max(o, c) + rnd() * 10;
+  candles.push({ x: 40 + i * 12, o, c, h, l });
+  price = Math.max(110, Math.min(250, c));
+}
+// קווי ממוצע
+const avg = (k: number) =>
+  candles.map((cd, i) => {
+    const s = candles.slice(Math.max(0, i - k), i + 1);
+    return `${cd.x},${(s.reduce((a, b) => a + (b.o + b.c) / 2, 0) / s.length).toFixed(1)}`;
+  }).join(' ');
+const vol = candles.map((cd) => ({ x: cd.x - 3, h: 8 + rnd() * 34, up: cd.c < cd.o }));
+const bars = Array.from({ length: 16 }, (_, i) => ({ x: 70 + i * 22, h: 30 + rnd() * 110 }));
+const mini = Array.from({ length: 40 }, (_, i) => `${600 + i * 4.5},${400 - (Math.sin(i / 3) * 14 + rnd() * 20)}`).join(' ');
+---
+<svg class="hero-screen" viewBox="0 0 800 520" role="img" aria-label="איור: מסך עם גרפים פיננסיים">
+  <defs>
+    <linearGradient id="hs-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121b2b" /><stop offset="1" stop-color="#0a101b" /></linearGradient>
+    <linearGradient id="hs-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa8bd" /><stop offset="1" stop-color="#3a4558" /></linearGradient>
+  </defs>
+  <rect width="800" height="520" rx="14" fill="url(#hs-bg)" stroke="#2a3a55" />
+  <!-- top bar -->
+  <rect x="0" y="0" width="800" height="26" rx="14" fill="#182337" />
+  {[20, 70, 120, 170, 220].map((x) => <rect x={x} y="9" width="34" height="7" rx="3" fill="#3b4b66" />)}
+  {[560, 610, 660, 710].map((x) => <rect x={x} y="9" width="36" height="7" rx="3" fill="#2f5d8a" />)}
+  <!-- main chart panel -->
+  <rect x="20" y="38" width="540" height="250" rx="8" fill="#0d1524" stroke="#1f2c42" />
+  {[80, 120, 160, 200, 240].map((y) => <line x1="30" x2="550" y1={y} y2={y} stroke="#18243a" />)}
+  {vol.map((v) => <rect x={v.x} y={280 - v.h} width="6" height={v.h} fill={v.up ? '#2c8f6d' : '#8f3a4a'} opacity=".55" />)}
+  <polyline points={avg(8)} fill="none" stroke="#7cc8ff" stroke-width="1.6" opacity=".9" />
+  <polyline points={avg(18)} fill="none" stroke="#c9d6e8" stroke-width="1.4" opacity=".7" />
+  {candles.map((cd) => {
+    const up = cd.c < cd.o; // y גדל כלפי מטה
+    return (
+      <g>
+        <line x1={cd.x} x2={cd.x} y1={cd.h} y2={cd.l} stroke={up ? '#3ddc97' : '#ff6b81'} stroke-width="1" />
+        <rect x={cd.x - 3.5} y={Math.min(cd.o, cd.c)} width="7" height={Math.max(2, Math.abs(cd.c - cd.o))} fill={up ? '#3ddc97' : '#ff6b81'} />
+      </g>
+    );
+  })}
+  <!-- side panel -->
+  <rect x="575" y="38" width="205" height="250" rx="8" fill="#0d1524" stroke="#1f2c42" />
+  {Array.from({ length: 11 }, (_, i) => (
+    <g>
+      <rect x="590" y={52 + i * 20} width={50 + (i * 37) % 60} height="6" rx="3" fill="#33435c" />
+      <rect x={720} y={52 + i * 20} width="45" height="6" rx="3" fill={i % 3 ? '#2f7d63' : '#8a3b4b'} />
+    </g>
+  ))}
+  <!-- bottom bars -->
+  <rect x="20" y="300" width="400" height="200" rx="8" fill="#0d1524" stroke="#1f2c42" />
+  {bars.map((b) => <rect x={b.x} y={480 - b.h} width="14" height={b.h} rx="2" fill="url(#hs-bar)" />)}
+  <!-- mini line chart -->
+  <rect x="435" y="300" width="345" height="200" rx="8" fill="#0d1524" stroke="#1f2c42" />
+  {[340, 380, 420, 460].map((y) => <line x1="445" x2="770" y1={y} y2={y} stroke="#18243a" />)}
+  <polyline points={mini} fill="none" stroke="#7cc8ff" stroke-width="1.6" />
+  {Array.from({ length: 18 }, (_, i) => <rect x={450 + i * 17} y={470 - (i * 13) % 50} width="9" height={(i * 13) % 50 + 10} fill="#3a4a62" opacity=".7" />)}
+</svg>
