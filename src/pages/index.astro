@@ -8,7 +8,6 @@ import { faqSchema } from '../lib/schema';
 import { getCollection } from 'astro:content';
 import Icon from '../components/Icon.astro';
 import CtaStrip from '../components/CtaStrip.astro';
-import Logo from '../components/Logo.astro';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf())
@@ -23,18 +22,7 @@ const faq = [
 ---
 <Base title="דף הבית" schema={[faqSchema(faq)]} overlayHeader>
   <section class="hero hero-x">
-    <div class="hx-visual lux-emblem" aria-hidden="true">
-      <div class="emb-mono"><Logo size={150} /></div>
-      <div class="emb-word">CREDIT PREMIUM</div>
-      <div class="emb-rule"></div>
-      <div class="emb-tag">UPGRADE YOUR FINANCIAL FUTURE</div>
-      <div class="emb-feats">
-        <div><Icon name="phone" size={30} /><span>ליווי אישי<br />ומקצועי</span></div>
-        <div><Icon name="shield" size={30} /><span>שיפור המצב<br />הפיננסי</span></div>
-        <div><Icon name="trend" size={30} /><span>בדיקת דוח<br />אשראי ו־BDI</span></div>
-      </div>
-      <div class="emb-pill">כי מגיע לך יותר</div>
-    </div>
+    <img class="hx-photo" src="/hero-brand.webp" alt="" width="1254" height="652" fetchpriority="high" decoding="async" />
     <div class="container hx-inner">
       <div class="hx-copy">
         <h1 class="hx-title">חוזרים לשליטה<br />על הכסף שלכם</h1>
