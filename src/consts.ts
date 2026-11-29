@@ -9,7 +9,7 @@ export const SITE = {
     'קרדיט פרו – ייעוץ אשראי אישי לפרטיים ולעסקים: איחוד הלוואות, הסדרי חובות, שיפור דירוג אשראי וליווי מול הבנקים. שיחת היכרות ללא עלות.',
   phone: '050-000-0000', // TODO
   phoneIntl: '972500000000', // TODO: אותו מספר בפורמט בינלאומי, בלי + ובלי 0 בהתחלה
-  email: 'info@creditpro.co.il', // TODO
+  email: 'info@creditpath.co.il', // TODO: לפתוח תיבה (למשל Cloudflare Email Routing לג'ימייל)
   area: 'כל הארץ', // TODO
   owner: {
     name: 'שם היועץ', // TODO
