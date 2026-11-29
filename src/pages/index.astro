@@ -21,25 +21,48 @@ const faq = [
 ];
 ---
 <Base title="דף הבית" schema={[faqSchema(faq)]}>
-  <section class="hero">
+  <section class="hero hero-dark">
     <div class="container hero-grid">
-      <div>
-        <p class="eyebrow" style="color:var(--gold)">{SITE.tagline}</p>
-        <h1>חוזרים לשליטה על הכסף – עם תוכנית ברורה</h1>
-        <p class="lead">
-          ליווי אישי לפרטיים ולעסקים: איחוד הלוואות, הסדרי חובות, השגת אשראי ושיפור דירוג האשראי. בלי הבטחות ריקות – עם מספרים אמיתיים.
-        </p>
+      <div class="hero-copy">
+        <h1><span class="grad">חוזרים לשליטה</span><br />על הכסף שלכם</h1>
+        <p class="hero-sub">עם תוכנית ברורה ומספרים אמיתיים</p>
+        <p class="lead">איחוד הלוואות, פתרונות תשלום, הסדרי חובות ובדיקת דוח אשראי – בליווי אישי, ישירות מול היועץ.</p>
         <div class="hero-actions">
-          <a class="btn hide-mobile" href="#lead">לבדיקה ללא עלות</a>
-          <a class="btn btn-outline hide-mobile" href={`tel:${SITE.phone}`}>חייגו: {SITE.phone}</a>
+          <a class="btn btn-glow" href="#lead"><Icon name="check" size={18} /> לבדיקה ללא עלות</a>
+          <a class="btn btn-ring hide-mobile" href="/tools/loan-consolidation-calculator/"><Icon name="calc" size={18} /> למחשבון</a>
         </div>
+        <LeadForm inline />
         <ul class="trust-row">
-          <li><Icon name="check" size={20} /> ללא עלות וללא התחייבות</li>
-          <li><Icon name="lock" size={20} /> דיסקרטיות מלאה</li>
-          <li><Icon name="phone" size={20} /> מדברים ישירות עם היועץ, לא עם מוקד</li>
+          <li><Icon name="check" size={18} /> ללא עלות וללא התחייבות</li>
+          <li><Icon name="lock" size={18} /> דיסקרטיות מלאה</li>
+          <li><Icon name="phone" size={18} /> ישירות מול היועץ</li>
         </ul>
       </div>
-      <div id="lead"><LeadForm /></div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hv-card hv-main">
+          <div class="hv-head"><span>תמונת מצב</span><span class="hv-pill">דוגמה</span></div>
+          <div class="hv-row"><span>החזר חודשי היום</span><b>₪2,465</b></div>
+          <div class="hv-bar"><i style="width:100%;background:#ff6b81"></i></div>
+          <div class="hv-row"><span>אחרי איחוד</span><b class="up">₪1,908</b></div>
+          <div class="hv-bar"><i style="width:77%"></i></div>
+          <div class="hv-chart">
+            {[38, 52, 46, 60, 55, 70, 64, 78, 72, 88, 84, 96].map((h) => <span style={`height:${h}%`}></span>)}
+          </div>
+        </div>
+        <div class="hv-card hv-float hv-f1"><Icon name="trend" size={20} /><span><b dir="ltr">-23%</b><small>בהחזר החודשי</small></span></div>
+        <div class="hv-card hv-float hv-f2"><Icon name="shield" size={20} /><span><b>דוח אשראי</b><small>נבדק והוסבר</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lead">
+    <div class="container lead-band">
+      <div>
+        <p class="eyebrow">בדיקה ראשונית</p>
+        <h2>ספרו לנו מה המצב – נחזור אליכם עם כיוון ברור</h2>
+        <p>שיחת היכרות ללא עלות וללא התחייבות, בטלפון או בזום. אתם מדברים ישירות איתי – {SITE.owner.name}.</p>
+      </div>
+      <LeadForm />
     </div>
   </section>
 

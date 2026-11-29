@@ -57,18 +57,11 @@ const path = Astro.url.pathname;
   </head>
   <body>
     <a class="skip" href="#main">דלג לתוכן</a>
-    <div class="topbar">
-      <div class="container topbar-inner">
-        <span><Icon name="clock" size={15} /> {SITE.hours}</span>
-        <span><Icon name="check" size={15} /> שירות ב{SITE.area}</span>
-        <a href={`tel:${SITE.phone}`}><Icon name="phone" size={15} /> {SITE.phone}</a>
-      </div>
-    </div>
     <header class="site-header">
       <div class="container header-inner">
         <a href="/" class="logo" aria-label={`${SITE.name} – דף הבית`}>
           <Logo />
-          <span>{SITE.name}</span>
+          <span class="logo-text"><span>{SITE.name}</span><small>ייעוץ אשראי חכם, החלטות נכונות</small></span>
         </a>
         <nav aria-label="ניווט ראשי">
           <ul class="nav">
