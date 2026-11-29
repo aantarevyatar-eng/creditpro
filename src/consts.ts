@@ -2,7 +2,8 @@
 export const SITE = {
   name: 'קרדיט פרו',
   nameEn: 'CreditPro',
-  url: 'https://creditpro.co.il', // TODO: לוודא שזה הדומיין המדויק
+  // הדומיין נקבע במשתנה הסביבה SITE_URL (ב-Cloudflare Pages). עד שנבחר דומיין – כתובת ה-pages.dev.
+  url: ((typeof process !== 'undefined' && process.env.SITE_URL) || 'https://creditpro.pages.dev').replace(/\/+$/, ''),
   tagline: 'ייעוץ אשראי, הסדרי חובות ואיחוד הלוואות',
   description:
     'קרדיט פרו – ייעוץ אשראי אישי לפרטיים ולעסקים: איחוד הלוואות, הסדרי חובות, שיפור דירוג אשראי וליווי מול הבנקים. שיחת היכרות ללא עלות.',
