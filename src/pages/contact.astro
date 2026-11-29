@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { SITE } from '../consts';
+import { breadcrumbSchema } from '../lib/schema';
+---
+<Base
+  title="צור קשר"
+  description={`צרו קשר עם ${SITE.name}: טלפון ${SITE.phone}, וואטסאפ או טופס. שיחת היכרות ללא עלות.`}
+  schema={[breadcrumbSchema([{ name: 'בית', path: '/' }, { name: 'צור קשר', path: '/contact/' }])]}
+>
+  <header class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="פירורי לחם"><a href="/">בית</a> / צור קשר</nav>
+      <h1>בואו נדבר</h1>
+      <p>שיחת היכרות ללא עלות וללא התחייבות.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container hero-grid" style="align-items:start">
+      <div class="prose">
+        <h2>דרכי התקשרות</h2>
+        <p>טלפון: <a href={`tel:${SITE.phone}`} dir="ltr">{SITE.phone}</a></p>
+        <p>וואטסאפ: <a href={`https://wa.me/${SITE.phoneIntl}`} target="_blank" rel="noopener">שלחו הודעה</a></p>
+        <p>מייל: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        <p>שעות פעילות: {SITE.hours}</p>
+        <p>אזור שירות: {SITE.area}</p>
+      </div>
+      <LeadForm heading="השאירו פרטים ונחזור אליכם" />
+    </div>
+  </section>
+</Base>

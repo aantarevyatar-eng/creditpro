@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../consts';
+import { breadcrumbSchema } from '../lib/schema';
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${SITE.url}/about/#owner`,
+  name: SITE.owner.name,
+  jobTitle: SITE.owner.title,
+  worksFor: { '@id': `${SITE.url}/#business` },
+  description: SITE.owner.bio,
+};
+---
+<Base
+  title="אודות"
+  description={`הכירו את ${SITE.name} – ${SITE.owner.name}, ${SITE.owner.title}.`}
+  schema={[personSchema, breadcrumbSchema([{ name: 'בית', path: '/' }, { name: 'אודות', path: '/about/' }])]}
+>
+  <header class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="פירורי לחם"><a href="/">בית</a> / אודות</nav>
+      <h1>נעים להכיר</h1>
+      <p>{SITE.owner.name} – {SITE.owner.title}</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="narrow prose">
+      <span class="placeholder-note">TODO: להוסיף תמונה אמיתית שלך ולכתוב את הסיפור האישי</span>
+      <p>{SITE.owner.bio}</p>
+      <h2>הגישה שלנו</h2>
+      <ul>
+        <li><strong>שקיפות:</strong> מציגים את המספרים המלאים לפני כל החלטה.</li>
+        <li><strong>בלי הבטחות ריקות:</strong> אומרים בכנות מה אפשרי ומה לא.</li>
+        <li><strong>ליווי עד הסוף:</strong> לא נעלמים אחרי החתימה.</li>
+      </ul>
+      <h2>ניסיון והסמכות</h2>
+      <p>TODO: שנות ניסיון, השכלה, הסמכות, מספר לקוחות שליווית.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,109 @@
+---
+import '../styles/global.css';
+import { SITE, NAV } from '../consts';
+
+interface Props {
+  title: string;
+  description?: string;
+  schema?: object[];
+  ogType?: 'website' | 'article';
+}
+
+const { title, description = SITE.description, schema = [], ogType = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = Astro.url.pathname === '/' ? `${SITE.name} | ${SITE.tagline}` : `${title} | ${SITE.name}`;
+
+// סימון מובנה של העסק – מופיע בכל עמוד
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FinancialService',
+  '@id': `${SITE.url}/#business`,
+  name: SITE.name,
+  alternateName: SITE.nameEn,
+  url: SITE.url,
+  description: SITE.description,
+  telephone: SITE.phone,
+  email: SITE.email,
+  areaServed: { '@type': 'Country', name: 'Israel' },
+  inLanguage: 'he-IL',
+  founder: { '@type': 'Person', name: SITE.owner.name, jobTitle: SITE.owner.title },
+};
+const allSchema = [orgSchema, ...schema];
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="he_IL" />
+    <meta property="og:site_name" content={SITE.name} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">דלג לתוכן</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="logo" aria-label={`${SITE.name} – דף הבית`}>
+          <span class="logo-mark">₪</span>
+          <span>{SITE.name}</span>
+        </a>
+        <nav aria-label="ניווט ראשי">
+          <ul class="nav">
+            {NAV.map((n) => (
+              <li>
+                <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <a class="btn btn-sm header-cta" href={`tel:${SITE.phone}`}>{SITE.phone}</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="logo"><span class="logo-mark">₪</span><span>{SITE.name}</span></div>
+          <p>{SITE.tagline}</p>
+          <p>טלפון: <a href={`tel:${SITE.phone}`}>{SITE.phone}</a><br />מייל: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />{SITE.hours}</p>
+        </div>
+        <div>
+          <h2 class="footer-h">ניווט</h2>
+          <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <h2 class="footer-h">מידע</h2>
+          <ul>
+            <li><a href="/privacy/">מדיניות פרטיות</a></li>
+            <li><a href="/accessibility/">הצהרת נגישות</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container disclaimer">
+        המידע באתר הוא מידע כללי ואינו מהווה ייעוץ פיננסי או משפטי מחייב. כל מקרה נבחן לגופו. אין באמור התחייבות לקבלת אשראי.
+        <br />© {new Date().getFullYear()} {SITE.name}
+      </div>
+    </footer>
+
+    <a class="wa-float" href={`https://wa.me/${SITE.phoneIntl}`} target="_blank" rel="noopener" aria-label="שלחו לנו הודעה בוואטסאפ">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5 0a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>
+    </a>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../consts';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.updated.valueOf() - a.data.updated.valueOf()
+);
+const fmt = (d: Date) => d.toLocaleDateString('he-IL', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const blogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `המדריכים של ${SITE.name}`,
+  url: `${SITE.url}/blog/`,
+  inLanguage: 'he-IL',
+  publisher: { '@id': `${SITE.url}/#business` },
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${SITE.url}/blog/${p.id}/` })),
+};
+---
+<Base
+  title="מדריכים לאשראי, הלוואות וחובות"
+  description="מדריכים מעשיים בעברית על איחוד הלוואות, דירוג אשראי, הסדרי חובות ומימון לעסקים – נכתבו על ידי יועץ אשראי."
+  schema={[blogSchema, breadcrumbSchema([{ name: 'בית', path: '/' }, { name: 'מדריכים', path: '/blog/' }])]}
+>
+  <header class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="פירורי לחם"><a href="/">בית</a> / מדריכים</nav>
+      <h1>מדריכים</h1>
+      <p>תשובות ברורות לשאלות על הלוואות, אשראי וחובות – בלי ז׳רגון.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="narrow post-list">
+      {posts.map((p) => (
+        <a class="card" href={`/blog/${p.id}/`}>
+          <span class="meta">עודכן: {fmt(p.data.updated)}</span>
+          <h2>{p.data.title}</h2>
+          <p>{p.data.description}</p>
+          <span class="more">לקריאה ←</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

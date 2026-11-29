@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../consts';
+import { SERVICES } from '../data/services';
+import { faqSchema } from '../lib/schema';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf())
+  .slice(0, 3);
+
+const faq = [
+  { q: 'כמה עולה שיחת ההיכרות?', a: 'שיחת ההיכרות הראשונה היא ללא עלות וללא התחייבות. בשיחה נבין את המצב ונגיד בכנות אם ואיך אפשר לעזור.' },
+  { q: 'אני כבר בהוצאה לפועל, עוד אפשר לעזור?', a: 'כן. גם אחרי פתיחת תיקים יש בדרך כלל אפשרות להגיע להסדר. ככל שפונים מוקדם יותר, יש יותר אפשרויות.' },
+  { q: 'אתם מבטיחים שאקבל הלוואה?', a: 'לא, ואף יועץ רציני לא יבטיח זאת. ההחלטה היא של הגוף המממן. מה שאנחנו כן עושים: מכינים תיק חזק, פונים לגופים המתאימים ומגדילים משמעותית את הסיכוי.' },
+  { q: 'האם הפרטים שלי נשמרים בסודיות?', a: 'בהחלט. המידע משמש רק לטיפול בפנייה שלכם ולא מועבר לאף גורם ללא הסכמתכם.' },
+];
+---
+<Base title="דף הבית" schema={[faqSchema(faq)]}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow" style="color:var(--gold)">{SITE.tagline}</p>
+        <h1>חוזרים לשליטה על הכסף – עם תוכנית ברורה</h1>
+        <p class="lead">
+          ליווי אישי לפרטיים ולעסקים: איחוד הלוואות, הסדרי חובות, השגת אשראי ושיפור דירוג האשראי. בלי הבטחות ריקות – עם מספרים אמיתיים.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#lead">לבדיקה ללא עלות</a>
+          <a class="btn btn-outline" href={`tel:${SITE.phone}`}>חייגו: {SITE.phone}</a>
+        </div>
+        <ul class="hero-points">
+          <li>שיחת היכרות ללא עלות וללא התחייבות</li>
+          <li>דיסקרטיות מלאה</li>
+          <li>מענה ב{SITE.area}</li>
+        </ul>
+      </div>
+      <div id="lead"><LeadForm /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">מכירים את זה?</p>
+        <h2>כשהמצב הכלכלי מתחיל להכביד</h2>
+      </div>
+      <div class="grid grid-2">
+        <p class="pain card">ההחזרים החודשיים על ההלוואות אוכלים את רוב המשכורת</p>
+        <p class="pain card">הבנק סירב לתת הלוואה או הציע ריבית גבוהה במיוחד</p>
+        <p class="pain card">החשבון מוגבל או שיש תיקים בהוצאה לפועל</p>
+        <p class="pain card">העסק צריך מימון ואין יודעים מאיפה להתחיל</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">השירותים שלנו</p>
+        <h2>איך אנחנו יכולים לעזור</h2>
+      </div>
+      <div class="grid grid-4">
+        {SERVICES.map((s) => (
+          <a class="card" href={`/services/${s.slug}/`}>
+            <div class="card-icon" aria-hidden="true">{s.icon}</div>
+            <h3>{s.title}</h3>
+            <p>{s.short}</p>
+            <span class="more">לפרטים ←</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">התהליך</p>
+        <h2>ארבעה שלבים פשוטים</h2>
+      </div>
+      <div class="grid grid-4 steps">
+        <div class="card step"><h3>שיחת היכרות</h3><p>מבינים את המצב ואת המטרה – ללא עלות.</p></div>
+        <div class="card step"><h3>מיפוי ואבחון</h3><p>אוספים את כל הנתונים: הלוואות, חובות, הכנסות והוצאות.</p></div>
+        <div class="card step"><h3>תוכנית פעולה</h3><p>מציגים פתרון ברור עם מספרים – לפני שמתחילים.</p></div>
+        <div class="card step"><h3>ביצוע וליווי</h3><p>פועלים מול הבנקים והנושים ומלווים עד הסוף.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">לקוחות מספרים</p>
+        <h2>מה אומרים עלינו</h2>
+        <span class="placeholder-note">TODO: להחליף בהמלצות אמיתיות של לקוחות (באישורם)</span>
+      </div>
+      <div class="grid grid-3">
+        <blockquote class="card quote"><p>"כאן תופיע המלצה אמיתית של לקוח."</p><footer>שם הלקוח, עיר</footer></blockquote>
+        <blockquote class="card quote"><p>"כאן תופיע המלצה אמיתית של לקוח."</p><footer>שם הלקוח, עיר</footer></blockquote>
+        <blockquote class="card quote"><p>"כאן תופיע המלצה אמיתית של לקוח."</p><footer>שם הלקוח, עיר</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">מדריכים</p>
+          <h2>ידע שעוזר לקבל החלטות טובות יותר</h2>
+        </div>
+        <div class="grid grid-3">
+          {posts.map((p) => (
+            <a class="card" href={`/blog/${p.id}/`}>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.description}</p>
+              <span class="more">לקריאה ←</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section-soft">
+    <div class="narrow">
+      <div class="section-head"><h2>שאלות נפוצות</h2></div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>הצעד הראשון הוא שיחה</h2>
+      <p>ספרו לנו מה המצב – נחזור אליכם עם כיוון ברור.</p>
+      <a class="btn" href="/contact/">דברו איתנו</a>
+    </div>
+  </section>
+</Base>

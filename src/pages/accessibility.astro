@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../consts';
+---
+<Base title="הצהרת נגישות" description={`הצהרת הנגישות של אתר ${SITE.name}.`}>
+  <header class="page-head"><div class="container"><h1>הצהרת נגישות</h1></div></header>
+  <section class="section">
+    <div class="narrow prose">
+      <p>אנו רואים חשיבות רבה במתן שירות שוויוני לכלל הלקוחות, ופועלים להנגיש את האתר בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות ולתקן הישראלי 5568 (מבוסס WCAG 2.0 ברמת AA).</p>
+      <h2>מה נעשה באתר</h2>
+      <ul>
+        <li>מבנה כותרות תקין וניווט מלא באמצעות מקלדת</li>
+        <li>ניגודיות צבעים מספקת וטקסט שניתן להגדלה</li>
+        <li>תוויות לשדות בטפסים וקישור "דלג לתוכן"</li>
+        <li>התאמה למובייל ולקוראי מסך</li>
+      </ul>
+      <h2>נתקלתם בבעיה?</h2>
+      <p>נשמח לשמוע ולתקן. רכז/ת נגישות: {SITE.owner.name}, טלפון <a href={`tel:${SITE.phone}`}>{SITE.phone}</a>, מייל <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <p>תאריך עדכון ההצהרה: נובמבר 2026.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import Faq from '../../components/Faq.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { SITE } from '../../consts';
+import { SERVICES } from '../../data/services';
+import { faqSchema, breadcrumbSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: CollectionEntry<'blog'> };
+const { Content, headings } = await render(post);
+const d = post.data;
+const url = `${SITE.url}/blog/${post.id}/`;
+const service = SERVICES.find((s) => s.slug === d.service);
+const fmt = (x: Date) => x.toLocaleDateString('he-IL', { year: 'numeric', month: 'long', day: 'numeric' });
+const toc = headings.filter((h) => h.depth === 2);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  abstract: d.tldr,
+  inLanguage: 'he-IL',
+  datePublished: d.published.toISOString(),
+  dateModified: d.updated.toISOString(),
+  mainEntityOfPage: url,
+  author: { '@type': 'Person', '@id': `${SITE.url}/about/#owner`, name: SITE.owner.name, jobTitle: SITE.owner.title, url: `${SITE.url}/about/` },
+  publisher: { '@id': `${SITE.url}/#business` },
+  citation: d.sources.map((s) => s.url),
+};
+const schema: object[] = [
+  articleSchema,
+  breadcrumbSchema([
+    { name: 'בית', path: '/' },
+    { name: 'מדריכים', path: '/blog/' },
+    { name: d.title, path: `/blog/${post.id}/` },
+  ]),
+];
+if (d.faq.length) schema.push(faqSchema(d.faq));
+---
+<Base title={d.title} description={d.description} schema={schema} ogType="article">
+  <article>
+    <header class="page-head">
+      <div class="narrow">
+        <nav class="breadcrumbs" aria-label="פירורי לחם"><a href="/">בית</a> / <a href="/blog/">מדריכים</a></nav>
+        <h1>{d.title}</h1>
+        <p class="meta">
+          מאת <a href="/about/">{SITE.owner.name}</a>, {SITE.owner.title} ·
+          עודכן: <time datetime={d.updated.toISOString()}>{fmt(d.updated)}</time>
+        </p>
+      </div>
+    </header>
+
+    <div class="narrow prose">
+      <div class="tldr"><strong>התשובה בקצרה:</strong> {d.tldr}</div>
+
+      {toc.length > 2 && (
+        <nav aria-label="תוכן העניינים">
+          <strong>בעמוד הזה:</strong>
+          <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </nav>
+      )}
+
+      <Content />
+
+      {d.faq.length > 0 && (
+        <>
+          <h2 id="faq">שאלות נפוצות</h2>
+          <Faq items={d.faq} />
+        </>
+      )}
+
+      {d.sources.length > 0 && (
+        <>
+          <h2 id="sources">מקורות</h2>
+          <ul>{d.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}</ul>
+        </>
+      )}
+
+      <div class="author-box">
+        <div class="avatar" aria-hidden="true">{SITE.owner.name.charAt(0)}</div>
+        <div>
+          <strong>{SITE.owner.name}</strong> – {SITE.owner.title} ב{SITE.name}.<br />
+          <span class="meta">{SITE.owner.bio}</span>
+        </div>
+      </div>
+
+      <p class="meta" style="margin-top:24px">
+        המידע במדריך הוא כללי ואינו מהווה ייעוץ פיננסי אישי. לבדיקת המקרה שלכם – פנו אלינו.
+      </p>
+    </div>
+  </article>
+
+  <section class="section">
+    <div class="narrow">
+      {service && <p style="text-align:center">מתאים לכם? קראו עוד על <a href={`/services/${service.slug}/`}>{service.title}</a>.</p>}
+      <LeadForm heading="רוצים שנבדוק את המצב שלכם?" />
+    </div>
+  </section>
+</Base>

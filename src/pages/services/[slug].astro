@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE } from '../../consts';
+import { SERVICES, type Service } from '../../data/services';
+import { faqSchema, breadcrumbSchema } from '../../lib/schema';
+import { getCollection } from 'astro:content';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+
+const { service } = Astro.props as { service: Service };
+const related = await getCollection('blog', ({ data }) => !data.draft && data.service === service.slug);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.title,
+  description: service.intro,
+  provider: { '@id': `${SITE.url}/#business` },
+  areaServed: { '@type': 'Country', name: 'Israel' },
+};
+---
+<Base
+  title={service.title}
+  description={`${service.title} – ${service.short}`}
+  schema={[
+    serviceSchema,
+    faqSchema(service.faq),
+    breadcrumbSchema([
+      { name: 'בית', path: '/' },
+      { name: 'שירותים', path: '/services/' },
+      { name: service.title, path: `/services/${service.slug}/` },
+    ]),
+  ]}
+>
+  <header class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="פירורי לחם"><a href="/">בית</a> / <a href="/services/">שירותים</a> / {service.title}</nav>
+      <h1>{service.title}</h1>
+      <p>{service.short}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container hero-grid" style="align-items:start">
+      <div class="prose">
+        <p>{service.intro}</p>
+        <h2>למי זה מתאים?</h2>
+        <ul>{service.forWho.map((x) => <li>{x}</li>)}</ul>
+        <h2>איך זה עובד אצלנו</h2>
+        <ol>{service.steps.map((x) => <li>{x}</li>)}</ol>
+        <h2>שאלות נפוצות על {service.title}</h2>
+        <Faq items={service.faq} />
+        {related.length > 0 && (
+          <>
+            <h2>מדריכים בנושא</h2>
+            <ul>{related.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}</ul>
+          </>
+        )}
+      </div>
+      <div style="position:sticky;top:90px"><LeadForm heading={`רוצים לבדוק ${service.title}?`} /></div>
+    </div>
+  </section>
+</Base>

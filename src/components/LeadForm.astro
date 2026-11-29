@@ -1,0 +1,41 @@
+---
+import { SITE } from '../consts';
+import { SERVICES } from '../data/services';
+interface Props { heading?: string }
+const { heading = 'בדיקת מצב ראשונית – ללא עלות' } = Astro.props;
+---
+<form class="form-card lead-form" data-wa={SITE.phoneIntl}>
+  <h2>{heading}</h2>
+  <div class="field">
+    <label for="lf-name">שם מלא</label>
+    <input id="lf-name" name="name" required autocomplete="name" />
+  </div>
+  <div class="field">
+    <label for="lf-phone">טלפון</label>
+    <input id="lf-phone" name="phone" type="tel" required autocomplete="tel" dir="ltr" />
+  </div>
+  <div class="field">
+    <label for="lf-topic">במה אפשר לעזור?</label>
+    <select id="lf-topic" name="topic">
+      {SERVICES.map((s) => <option>{s.title}</option>)}
+      <option>משהו אחר</option>
+    </select>
+  </div>
+  <label class="consent">
+    <input type="checkbox" required />
+    <span>אני מאשר/ת שיחזרו אליי ומסכים/ה ל<a href="/privacy/">מדיניות הפרטיות</a>.</span>
+  </label>
+  <button class="btn" type="submit">שלחו ונחזור אליכם</button>
+</form>
+
+<script>
+  // שליחה לוואטסאפ של העסק. בהמשך אפשר לחבר לשירות טפסים (Web3Forms / Formspree) כדי לקבל גם למייל.
+  document.querySelectorAll<HTMLFormElement>('.lead-form').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const msg = `שלום, אשמח לבדיקת מצב.\nשם: ${d.get('name')}\nטלפון: ${d.get('phone')}\nנושא: ${d.get('topic')}`;
+      window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+  });
+</script>

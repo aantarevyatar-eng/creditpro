@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SERVICES } from '../../data/services';
+import { breadcrumbSchema } from '../../lib/schema';
+---
+<Base
+  title="השירותים שלנו"
+  description="השירותים של קרדיט פרו: איחוד הלוואות, הסדרי חובות, אשראי לעסקים ושיפור דירוג אשראי."
+  schema={[breadcrumbSchema([{ name: 'בית', path: '/' }, { name: 'שירותים', path: '/services/' }])]}
+>
+  <header class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="פירורי לחם"><a href="/">בית</a> / שירותים</nav>
+      <h1>השירותים שלנו</h1>
+      <p>פתרון מותאם לכל מצב – מפרטיים שרוצים להוריד החזרים ועד עסקים שצריכים מימון.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container grid grid-2">
+      {SERVICES.map((s) => (
+        <a class="card" href={`/services/${s.slug}/`}>
+          <div class="card-icon" aria-hidden="true">{s.icon}</div>
+          <h2 style="font-size:1.4rem">{s.title}</h2>
+          <p>{s.short}</p>
+          <span class="more">לפרטים ←</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
