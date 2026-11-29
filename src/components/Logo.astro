@@ -1,0 +1,11 @@
+---
+// לוגו "קרדיט פאת׳": מסלול שעולה מלמטה למעלה ומסתיים בחץ – הדרך חזרה ליציבות
+interface Props { size?: number }
+const { size = 38 } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+  <rect width="40" height="40" rx="10" fill="#0f2a47" />
+  <path d="M9 31c6 0 7-6 11-9s9-2 11-11" fill="none" stroke="#12a36b" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M25 10.5 31.5 9.5 32 16" fill="none" stroke="#e2b23a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="9" cy="31" r="2.6" fill="#e2b23a" />
+</svg>

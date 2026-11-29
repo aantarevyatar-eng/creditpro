@@ -1,0 +1,160 @@
+---
+import Base from '../../layouts/Base.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE } from '../../consts';
+import { faqSchema, breadcrumbSchema } from '../../lib/schema';
+
+const faq = [
+  { q: 'איך המחשבון מחשב את ההחזר החודשי?', a: 'המחשבון משתמש בלוח שפיצר – החזר חודשי קבוע הכולל קרן וריבית – לפי היתרה, הריבית השנתית ומספר החודשים שנותרו בכל הלוואה.' },
+  { q: 'האם התוצאה מדויקת?', a: 'התוצאה היא הערכה. היא לא כוללת עמלות פירעון מוקדם, עמלות פתיחת תיק, הצמדה למדד או שינויי ריבית. לבדיקה מדויקת – פנו אלינו.' },
+  { q: 'למה ההחזר החודשי יורד אבל העלות הכוללת עולה?', a: 'כשמאריכים את תקופת ההלוואה, כל החזר קטן יותר – אבל משלמים ריבית על יותר חודשים. לכן חשוב להשוות גם את סך כל התשלומים.' },
+];
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'מחשבון איחוד הלוואות',
+  url: `${SITE.url}/tools/loan-consolidation-calculator/`,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'All',
+  inLanguage: 'he-IL',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'ILS' },
+  provider: { '@id': `${SITE.url}/#business` },
+};
+---
+<Base
+  title="מחשבון איחוד הלוואות"
+  description="מחשבון איחוד הלוואות חינמי: הזינו את ההלוואות שלכם והשוו החזר חודשי ועלות כוללת לפני ואחרי איחוד."
+  schema={[appSchema, faqSchema(faq), breadcrumbSchema([{ name: 'בית', path: '/' }, { name: 'מחשבון איחוד הלוואות', path: '/tools/loan-consolidation-calculator/' }])]}
+>
+  <header class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="פירורי לחם"><a href="/">בית</a> / מחשבון איחוד הלוואות</nav>
+      <h1>מחשבון איחוד הלוואות</h1>
+      <p>הזינו את ההלוואות הקיימות ואת תנאי ההלוואה החדשה – וראו מה קורה להחזר החודשי ולעלות הכוללת.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container calc">
+      <form id="calc" class="card calc-form" novalidate>
+        <h2>ההלוואות הקיימות</h2>
+        <div class="calc-head" aria-hidden="true"><span>יתרה (₪)</span><span>ריבית שנתית (%)</span><span>חודשים שנותרו</span><span></span></div>
+        <div id="loans"></div>
+        <button type="button" id="add-loan" class="btn-link">+ הוספת הלוואה</button>
+
+        <h2>ההלוואה החדשה</h2>
+        <div class="calc-new">
+          <label>ריבית שנתית (%)<input id="new-rate" type="number" inputmode="decimal" min="0" step="0.1" value="9" /></label>
+          <label>תקופה (חודשים)<input id="new-months" type="number" inputmode="numeric" min="1" step="1" value="60" /></label>
+        </div>
+      </form>
+
+      <div class="card calc-result" aria-live="polite">
+        <h2>התוצאה</h2>
+        <table>
+          <thead><tr><th></th><th>היום</th><th>אחרי איחוד</th></tr></thead>
+          <tbody>
+            <tr><th>החזר חודשי</th><td id="r-cur-m">–</td><td id="r-new-m">–</td></tr>
+            <tr><th>סך כל התשלומים</th><td id="r-cur-t">–</td><td id="r-new-t">–</td></tr>
+          </tbody>
+        </table>
+        <p id="r-summary" class="calc-summary"></p>
+        <p class="meta">הערכה בלבד לפי לוח שפיצר, ללא עמלות והצמדה. אינה מהווה ייעוץ או הצעה לאשראי.</p>
+        <a class="btn" href="#calc-lead">רוצים בדיקה מדויקת?</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="narrow prose">
+      <h2>איך משתמשים בתוצאה?</h2>
+      <p>אם <strong>גם ההחזר החודשי וגם העלות הכוללת יורדים</strong> – איחוד כנראה משתלם, בתנאי שהעמלות לא מבטלות את החיסכון. אם <strong>רק ההחזר החודשי יורד</strong> – אתם קונים "אוויר לנשימה" במחיר של ריבית נוספת. זו יכולה להיות החלטה נכונה, אבל כדאי לקבל אותה במודע.</p>
+      <p>להסבר מלא: <a href="/blog/loan-consolidation-guide/">המדריך לאיחוד הלוואות</a>.</p>
+      <h2>שאלות נפוצות</h2>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <section class="section" id="calc-lead">
+    <div class="narrow"><LeadForm heading="שלחו פרטים – ונחשב איתכם במדויק" /></div>
+  </section>
+</Base>
+
+<style>
+  .calc { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
+  .calc h2 { font-size: 1.25rem; margin: 0 0 12px; }
+  .calc-form h2:not(:first-child) { margin-top: 28px; }
+  .calc-head, :global(.loan-row) { display: grid; grid-template-columns: 1.3fr 1fr 1fr 36px; gap: 8px; align-items: center; }
+  .calc-head { font-size: .85rem; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+  :global(.loan-row) { margin-bottom: 8px; }
+  :global(.loan-row input), .calc-new input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+  :global(.loan-row button) { border: 0; background: #fdecec; color: #c0392b; border-radius: 8px; height: 36px; cursor: pointer; font-size: 1.1rem; }
+  .btn-link { background: none; border: 0; color: var(--green-dark); font: inherit; font-weight: 700; cursor: pointer; padding: 6px 0; }
+  .calc-new { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .calc-new label { font-weight: 700; font-size: .9rem; display: grid; gap: 4px; }
+  .calc-result { position: sticky; top: 90px; }
+  .calc-result table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+  .calc-result th, .calc-result td { padding: 10px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+  .calc-result td { font-weight: 800; color: var(--navy); font-size: 1.1rem; direction: ltr; text-align: right; }
+  .calc-summary { font-weight: 700; padding: 12px 14px; border-radius: 10px; background: var(--bg-soft); }
+  .calc-summary.good { background: #eaf7f1; color: var(--green-dark); }
+  .calc-summary.mixed { background: #fff6e0; color: #8a5a00; }
+  .calc-summary.bad { background: #fdecec; color: #a12d22; }
+  .calc-result .btn { width: 100%; text-align: center; }
+  @media (max-width: 860px) { .calc { grid-template-columns: 1fr; } .calc-result { position: static; } }
+  @media (max-width: 480px) { .calc-head { display: none; } :global(.loan-row) { grid-template-columns: 1fr 1fr; } :global(.loan-row input:first-child) { grid-column: 1 / -1; } }
+</style>
+
+<script>
+  const loansEl = document.getElementById('loans')!;
+  const fmt = (n: number) => '₪' + Math.round(n).toLocaleString('he-IL');
+  const pmt = (p: number, ratePct: number, n: number) => {
+    if (!(p > 0) || !(n > 0)) return 0;
+    const r = ratePct / 100 / 12;
+    return r === 0 ? p / n : (p * r) / (1 - Math.pow(1 + r, -n));
+  };
+
+  function addLoan(b = '', r = '', m = '') {
+    const row = document.createElement('div');
+    row.className = 'loan-row';
+    row.innerHTML = `
+      <input type="number" inputmode="numeric" min="0" placeholder="יתרה" aria-label="יתרה בשקלים" value="${b}">
+      <input type="number" inputmode="decimal" min="0" step="0.1" placeholder="ריבית %" aria-label="ריבית שנתית באחוזים" value="${r}">
+      <input type="number" inputmode="numeric" min="1" placeholder="חודשים" aria-label="חודשים שנותרו" value="${m}">
+      <button type="button" aria-label="הסרת הלוואה">×</button>`;
+    row.querySelector('button')!.addEventListener('click', () => { row.remove(); calc(); });
+    loansEl.appendChild(row);
+  }
+
+  function calc() {
+    let bal = 0, curM = 0, curT = 0;
+    loansEl.querySelectorAll('.loan-row').forEach((row) => {
+      const [b, r, m] = [...row.querySelectorAll('input')].map((i) => parseFloat(i.value));
+      const p = pmt(b, r || 0, m);
+      if (p > 0) { bal += b; curM += p; curT += p * m; }
+    });
+    const nr = parseFloat((document.getElementById('new-rate') as HTMLInputElement).value) || 0;
+    const nm = parseInt((document.getElementById('new-months') as HTMLInputElement).value) || 0;
+    const newM = pmt(bal, nr, nm), newT = newM * nm;
+    const set = (id: string, v: string) => (document.getElementById(id)!.textContent = v);
+    const s = document.getElementById('r-summary')!;
+    if (!bal || !newM) {
+      ['r-cur-m', 'r-new-m', 'r-cur-t', 'r-new-t'].forEach((id) => set(id, '–'));
+      s.className = 'calc-summary'; s.textContent = 'הזינו לפחות הלוואה אחת עם יתרה וחודשים.';
+      return;
+    }
+    set('r-cur-m', fmt(curM)); set('r-new-m', fmt(newM)); set('r-cur-t', fmt(curT)); set('r-new-t', fmt(newT));
+    const dM = curM - newM, dT = curT - newT;
+    if (dM >= 0 && dT >= 0) { s.className = 'calc-summary good'; s.textContent = `ההחזר החודשי יורד ב־${fmt(dM)} ואתם חוסכים כ־${fmt(dT)} בסך הכול.`; }
+    else if (dM > 0 && dT < 0) { s.className = 'calc-summary mixed'; s.textContent = `ההחזר החודשי יורד ב־${fmt(dM)}, אבל בסך הכול תשלמו כ־${fmt(-dT)} יותר.`; }
+    else { s.className = 'calc-summary bad'; s.textContent = 'בתנאים האלה האיחוד לא משתלם. נסו ריבית או תקופה אחרת – או דברו איתנו.'; }
+  }
+
+  // דוגמה התחלתית – אותם מספרים כמו במדריך
+  addLoan('30000', '12', '36'); addLoan('20000', '15', '24'); addLoan('10000', '18', '24');
+  document.getElementById('add-loan')!.addEventListener('click', () => { addLoan(); calc(); });
+  document.getElementById('calc')!.addEventListener('input', calc);
+  calc();
+</script>

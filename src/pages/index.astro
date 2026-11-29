@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Faq from '../components/Faq.astro';
-import { SITE } from '../consts';
+import { SITE, STATS } from '../consts';
 import { SERVICES } from '../data/services';
 import { faqSchema } from '../lib/schema';
 import { getCollection } from 'astro:content';
+import Icon from '../components/Icon.astro';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf())
@@ -28,18 +29,26 @@ const faq = [
           ליווי אישי לפרטיים ולעסקים: איחוד הלוואות, הסדרי חובות, השגת אשראי ושיפור דירוג האשראי. בלי הבטחות ריקות – עם מספרים אמיתיים.
         </p>
         <div class="hero-actions">
-          <a class="btn" href="#lead">לבדיקה ללא עלות</a>
-          <a class="btn btn-outline" href={`tel:${SITE.phone}`}>חייגו: {SITE.phone}</a>
+          <a class="btn hide-mobile" href="#lead">לבדיקה ללא עלות</a>
+          <a class="btn btn-outline hide-mobile" href={`tel:${SITE.phone}`}>חייגו: {SITE.phone}</a>
         </div>
-        <ul class="hero-points">
-          <li>שיחת היכרות ללא עלות וללא התחייבות</li>
-          <li>דיסקרטיות מלאה</li>
-          <li>מענה ב{SITE.area}</li>
+        <ul class="trust-row">
+          <li><Icon name="check" size={20} /> ללא עלות וללא התחייבות</li>
+          <li><Icon name="lock" size={20} /> דיסקרטיות מלאה</li>
+          <li><Icon name="clock" size={20} /> חוזרים אליכם מהר</li>
         </ul>
       </div>
       <div id="lead"><LeadForm /></div>
     </div>
   </section>
+
+  {STATS.length > 0 && (
+    <section class="stats-band" aria-label="במספרים">
+      <div class="container stats">
+        {STATS.map((s) => <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>)}
+      </div>
+    </section>
+  )}
 
   <section class="section">
     <div class="container">
@@ -65,7 +74,7 @@ const faq = [
       <div class="grid grid-4">
         {SERVICES.map((s) => (
           <a class="card" href={`/services/${s.slug}/`}>
-            <div class="card-icon" aria-hidden="true">{s.icon}</div>
+            <div class="card-icon"><Icon name={s.icon} size={28} /></div>
             <h3>{s.title}</h3>
             <p>{s.short}</p>
             <span class="more">לפרטים ←</span>
@@ -87,6 +96,17 @@ const faq = [
         <div class="card step"><h3>תוכנית פעולה</h3><p>מציגים פתרון ברור עם מספרים – לפני שמתחילים.</p></div>
         <div class="card step"><h3>ביצוע וליווי</h3><p>פועלים מול הבנקים והנושים ומלווים עד הסוף.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container calc-teaser">
+      <div class="calc-teaser-icon"><Icon name="calc" size={40} /></div>
+      <div>
+        <h2>כמה תחסכו מאיחוד הלוואות?</h2>
+        <p>הזינו את ההלוואות שלכם וקבלו תוך דקה השוואה בין ההחזר החודשי והעלות הכוללת – לפני ואחרי.</p>
+      </div>
+      <a class="btn" href="/tools/loan-consolidation-calculator/">למחשבון</a>
     </div>
   </section>
 

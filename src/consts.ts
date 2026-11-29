@@ -19,10 +19,15 @@ export const SITE = {
   hours: 'א׳–ה׳ 9:00–19:00', // TODO
 };
 
+// פס מספרים מתחת לחלק העליון בדף הבית. מוצג רק כשיש כאן מספרים אמיתיים.
+// לדוגמה: { value: '12', label: 'שנות ניסיון' }, { value: '+800', label: 'לקוחות שליווינו' }
+export const STATS: { value: string; label: string }[] = [];
+
 export const NAV = [
   { href: '/', label: 'בית' },
   { href: '/services/', label: 'שירותים' },
   { href: '/blog/', label: 'מדריכים' },
+  { href: '/tools/loan-consolidation-calculator/', label: 'מחשבון' },
   { href: '/about/', label: 'אודות' },
   { href: '/contact/', label: 'צור קשר' },
 ];
