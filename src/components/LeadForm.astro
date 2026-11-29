@@ -21,21 +21,53 @@ const { heading = 'בדיקת מצב ראשונית – ללא עלות' } = Ast
       <option>משהו אחר</option>
     </select>
   </div>
+  <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
   <label class="consent">
-    <input type="checkbox" required />
+    <input type="checkbox" name="consent" required />
     <span>אני מאשר/ת שיחזרו אליי ומסכים/ה ל<a href="/privacy/">מדיניות הפרטיות</a>.</span>
   </label>
   <button class="btn" type="submit">שלחו ונחזור אליכם</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
 </form>
 
 <script>
-  // שליחה לוואטסאפ של העסק. בהמשך אפשר לחבר לשירות טפסים (Web3Forms / Formspree) כדי לקבל גם למייל.
+  // שולח את הפנייה ל-/api/lead (שמעביר ל-CRM). אם זה נכשל – פותח וואטסאפ עם הפרטים, כדי שאף פנייה לא תלך לאיבוד.
+  const params = new URLSearchParams(location.search);
   document.querySelectorAll<HTMLFormElement>('.lead-form').forEach((form) => {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const d = new FormData(form);
-      const msg = `שלום, אשמח לבדיקת מצב.\nשם: ${d.get('name')}\nטלפון: ${d.get('phone')}\nנושא: ${d.get('topic')}`;
-      window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      const status = form.querySelector<HTMLElement>('.form-status')!;
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const lead = {
+        name: d.get('name'),
+        phone: d.get('phone'),
+        topic: d.get('topic'),
+        consent: d.get('consent') === 'on',
+        company: d.get('company'),
+        source_url: location.href,
+        utm_source: params.get('utm_source') || '',
+        utm_medium: params.get('utm_medium') || '',
+        utm_campaign: params.get('utm_campaign') || '',
+      };
+      btn.disabled = true;
+      status.textContent = 'שולח...';
+      try {
+        const res = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(lead),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status.textContent = 'תודה! קיבלנו את הפרטים ונחזור אליכם בהקדם.';
+      } catch {
+        status.textContent = 'פותח וואטסאפ להשלמת הפנייה...';
+        const msg = `שלום, אשמח לבדיקת מצב.\nשם: ${lead.name}\nטלפון: ${lead.phone}\nנושא: ${lead.topic}`;
+        window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      } finally {
+        btn.disabled = false;
+      }
     });
   });
 </script>
