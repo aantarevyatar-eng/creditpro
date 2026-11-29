@@ -25,7 +25,7 @@ const orgSchema = {
   url: SITE.url,
   description: SITE.description,
   telephone: SITE.phone,
-  email: SITE.email,
+  email: SITE.emailActive ? SITE.email : undefined,
   areaServed: { '@type': 'Country', name: 'Israel' },
   inLanguage: 'he-IL',
   founder: { '@type': 'Person', name: SITE.owner.name, jobTitle: SITE.owner.title },
@@ -92,7 +92,7 @@ const path = Astro.url.pathname;
         <div>
           <div class="logo"><Logo /><span>{SITE.name}</span></div>
           <p>{SITE.tagline}</p>
-          <p>טלפון: <a href={`tel:${SITE.phone}`}>{SITE.phone}</a><br />מייל: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />{SITE.hours}</p>
+          <p>טלפון: <a href={`tel:${SITE.phone}`}>{SITE.phone}</a><br />{SITE.emailActive && <>מייל: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /></>}{SITE.hours}<br />שירות ב{SITE.area}, {SITE.serviceMode}</p>
         </div>
         <div>
           <h2 class="footer-h">ניווט</h2>
@@ -109,7 +109,7 @@ const path = Astro.url.pathname;
         </div>
       </div>
       <div class="container disclaimer">
-        המידע באתר הוא מידע כללי ואינו מהווה ייעוץ פיננסי או משפטי מחייב. כל מקרה נבחן לגופו. אין באמור התחייבות לקבלת אשראי.
+        המידע באתר הוא מידע כללי ואינו מהווה ייעוץ פיננסי או משפטי מחייב, ואינו מהווה ייעוץ השקעות. כל מקרה נבחן לגופו. אין באמור התחייבות לקבלת אשראי.
         <br />© {new Date().getFullYear()} {SITE.name}
       </div>
     </footer>

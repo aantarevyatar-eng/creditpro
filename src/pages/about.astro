@@ -27,16 +27,18 @@ const personSchema = {
   </header>
   <section class="section">
     <div class="narrow prose">
-      <span class="placeholder-note">TODO: להוסיף תמונה אמיתית שלך ולכתוב את הסיפור האישי</span>
+      {/* TODO: להוסיף תמונה אמיתית, ולהרחיב: שנות ניסיון, השכלה, מספר לקוחות */}
       <p>{SITE.owner.bio}</p>
-      <h2>הגישה שלנו</h2>
+      <h2>למה אצלי?</h2>
       <ul>
+        <li><strong>יועץ אחד, קשר ישיר:</strong> מהשיחה הראשונה ועד הסוף – אתם מדברים איתי, לא עם מוקד.</li>
         <li><strong>שקיפות:</strong> מציגים את המספרים המלאים לפני כל החלטה.</li>
         <li><strong>בלי הבטחות ריקות:</strong> אומרים בכנות מה אפשרי ומה לא.</li>
-        <li><strong>ליווי עד הסוף:</strong> לא נעלמים אחרי החתימה.</li>
+        <li><strong>נוח לכם:</strong> שירות ב{SITE.area}, {SITE.serviceMode}.</li>
       </ul>
-      <h2>ניסיון והסמכות</h2>
-      <p>TODO: שנות ניסיון, השכלה, הסמכות, מספר לקוחות שליווית.</p>
+      <h2>זמינות</h2>
+      <p>{SITE.hours}. טלפון ווואטסאפ: <a href={`tel:${SITE.phone}`} dir="ltr">{SITE.phone}</a>.</p>
+      <p class="meta">השירות כולל ייעוץ אשראי, איחוד הלוואות ופתרונות תשלום, ואינו כולל ייעוץ השקעות או שיווק השקעות.</p>
     </div>
   </section>
 </Base>

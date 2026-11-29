@@ -22,9 +22,9 @@ import { breadcrumbSchema } from '../lib/schema';
         <h2>דרכי התקשרות</h2>
         <p>טלפון: <a href={`tel:${SITE.phone}`} dir="ltr">{SITE.phone}</a></p>
         <p>וואטסאפ: <a href={`https://wa.me/${SITE.phoneIntl}`} target="_blank" rel="noopener">שלחו הודעה</a></p>
-        <p>מייל: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        {SITE.emailActive && <p>מייל: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>}
         <p>שעות פעילות: {SITE.hours}</p>
-        <p>אזור שירות: {SITE.area}</p>
+        <p>אזור שירות: {SITE.area} – {SITE.serviceMode}</p>
       </div>
       <LeadForm heading="השאירו פרטים ונחזור אליכם" />
     </div>

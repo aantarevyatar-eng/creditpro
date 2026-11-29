@@ -15,7 +15,7 @@ import { SITE } from '../consts';
         <li>התאמה למובייל ולקוראי מסך</li>
       </ul>
       <h2>נתקלתם בבעיה?</h2>
-      <p>נשמח לשמוע ולתקן. רכז/ת נגישות: {SITE.owner.name}, טלפון <a href={`tel:${SITE.phone}`}>{SITE.phone}</a>, מייל <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <p>נשמח לשמוע ולתקן. רכז/ת נגישות: {SITE.owner.name}, טלפון <a href={`tel:${SITE.phone}`}>{SITE.phone}</a>{SITE.emailActive && <>, מייל <a href={`mailto:${SITE.email}`}>{SITE.email}</a></>}.</p>
       <p>תאריך עדכון ההצהרה: נובמבר 2026.</p>
     </div>
   </section>
