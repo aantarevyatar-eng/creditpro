@@ -48,9 +48,15 @@ const serviceSchema = {
     <div class="container hero-grid" style="align-items:start">
       <div class="prose">
         <p>{service.intro}</p>
-        {service.slug === 'loan-consolidation' && (
+        {service.slug === 'financial-consulting' && (
           <p class="tldr">רוצים לראות מספרים? <a href="/tools/loan-consolidation-calculator/">נסו את מחשבון איחוד ההלוואות</a> – תוך דקה תדעו אם זה משתלם לכם.</p>
         )}
+        {service.details?.map((d) => (
+          <>
+            <h2>{d.h}</h2>
+            <p>{d.p}</p>
+          </>
+        ))}
         <h2>למי זה מתאים?</h2>
         <ul>{service.forWho.map((x) => <li>{x}</li>)}</ul>
         <h2>איך זה עובד אצלנו</h2>
@@ -64,7 +70,7 @@ const serviceSchema = {
           </>
         )}
       </div>
-      <div style="position:sticky;top:90px"><LeadForm heading={`רוצים לבדוק ${service.title}?`} /></div>
+      <div style="position:sticky;top:100px"><LeadForm heading="רוצים שנבדוק את המקרה שלכם?" /></div>
     </div>
   </section>
 </Base>

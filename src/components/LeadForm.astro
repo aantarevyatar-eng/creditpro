@@ -38,11 +38,11 @@ const uid = 'lf' + Math.random().toString(36).slice(2, 7);
     <label for={`${uid}-topic`}>במה אפשר לעזור?</label>
     <select id={`${uid}-topic`} name="topic">
       {/* הערכים חייבים להתאים לנושאים שה-CRM מכיר */}
-      <option value="שיפור דירוג אשראי">BDI שלילי / שיפור דירוג אשראי</option>
-      <option>איחוד הלוואות</option>
-      <option>הסדרי חובות</option>
-      <option>אשראי לעסקים</option>
-      <option>משהו אחר</option>
+      <option value="שיפור דירוג אשראי">תיקון נתונים שליליים ב־BDI</option>
+      <option value="איחוד הלוואות">ייעוץ פיננסי / איחוד הלוואות</option>
+      <option value="הסדרי חובות">סגירת תיק הוצאה לפועל</option>
+      <option value="הסדרי חובות">הסדר חוב בהוצאה לפועל</option>
+      <option value="משהו אחר">משהו אחר</option>
     </select>
   </div>
   <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="visually-hidden" />
