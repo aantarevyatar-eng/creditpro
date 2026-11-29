@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: POST /api/lead
 // מקבל פנייה מהטופס באתר ומעביר אותה ל-CRM בצד השרת, כך שהמפתח לא נחשף בדפדפן.
 // הגדרות (Cloudflare Pages → Settings → Variables and Secrets):
-//   CRM_INTAKE_URL   – כתובת הבסיס של ה-CRM, למשל https://crm.creditpath.co.il
+//   CRM_INTAKE_URL   – כתובת הבסיס של ה-CRM, למשל https://crm.creditpremium.co.il
 //   CRM_LEAD_SECRET  – המפתח מתוך ה-CRM: הגדרות → "קליטת לידים אוטומטית"
 
 const TOPICS = ['איחוד הלוואות', 'הסדרי חובות', 'אשראי לעסקים', 'שיפור דירוג אשראי', 'משהו אחר'];

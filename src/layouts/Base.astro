@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, NAV } from '../consts';
+import { SITE, NAV, SOCIAL } from '../consts';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 
@@ -29,6 +29,7 @@ const orgSchema = {
   areaServed: { '@type': 'Country', name: 'Israel' },
   inLanguage: 'he-IL',
   founder: { '@type': 'Person', name: SITE.owner.name, jobTitle: SITE.owner.title },
+  sameAs: SOCIAL.map((s) => s.url),
 };
 const allSchema = [orgSchema, ...schema];
 const path = Astro.url.pathname;
@@ -100,6 +101,7 @@ const path = Astro.url.pathname;
         <div>
           <h2 class="footer-h">מידע</h2>
           <ul>
+            {SOCIAL.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
             <li><a href="/commitments/">ההתחייבויות שלנו</a></li>
             <li><a href="/privacy/">מדיניות פרטיות</a></li>
             <li><a href="/accessibility/">הצהרת נגישות</a></li>
