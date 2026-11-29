@@ -105,3 +105,4 @@ a { color: var(--green-dark); }
 
 @media (max-width: 1100px) { .hx-visual.lux-emblem { display: none; } }
 .hx-title { background: linear-gradient(180deg, #fff3d6 0%, #ecd29a 40%, #c49a55 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .hx-title, .page-head h1, .cta-band h2, .cta-strip strong { color: transparent; -webkit-text-fill-color: transparent; }
