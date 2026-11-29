@@ -1,0 +1,88 @@
+/* ===================================================================
+   FINAL LAYER – matches the reference: heavy bold sans, clean split,
+   image never behind text, single-row header + hamburger.
+   =================================================================== */
+:root { --sans: 'Heebo', system-ui, sans-serif; --serif: 'Heebo', system-ui, sans-serif; }
+body { font-family: 'Heebo', system-ui, sans-serif; font-size: 17.5px; }
+h1, h2, h3, .hx-title, .hx-sub, .logo-text > span, .cta-strip strong, .faq summary, .footer-h, .form-card h2 { font-family: 'Heebo', system-ui, sans-serif; }
+h2 { font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-weight: 700; }
+.faq summary { font-weight: 700; }
+.logo-text > span { font-weight: 800; font-size: 1.3rem; }
+
+/* ---------- Header: one row, hamburger below 1000px ---------- */
+.site-header .header-inner { flex-wrap: nowrap; min-height: 84px; }
+.desk-nav { order: 0; width: auto; overflow: visible; }
+.site-header .nav { gap: 32px; white-space: nowrap; }
+.site-header .nav a { font-weight: 600; font-size: 1.02rem; }
+.mnav { display: none; position: relative; margin-inline-start: auto; }
+.mnav summary { list-style: none; cursor: pointer; width: 46px; height: 46px; border: 1.5px solid rgba(217,184,116,.6); border-radius: 12px; display: grid; place-content: center; gap: 5px; }
+.mnav summary::-webkit-details-marker { display: none; }
+.mnav summary span { display: block; width: 20px; height: 2px; background: #e9dcc0; border-radius: 2px; transition: transform .2s, opacity .2s; }
+.mnav[open] summary span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.mnav[open] summary span:nth-child(2) { opacity: 0; }
+.mnav[open] summary span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mnav-panel { position: absolute; top: calc(100% + 12px); inset-inline-end: 0; width: min(320px, 86vw); display: grid; gap: 2px; padding: 12px; border-radius: 18px; background: #0d0d0e; border: 1px solid rgba(217,184,116,.3); box-shadow: 0 24px 60px rgba(0,0,0,.6); z-index: 90; }
+.mnav-panel a { color: #ece3cf; text-decoration: none; font-weight: 600; font-size: 1.08rem; padding: 12px 14px; border-radius: 10px; }
+.mnav-panel a:hover, .mnav-panel a[aria-current='page'] { background: rgba(217,184,116,.12); color: var(--gold); }
+.mnav-panel .btn { margin-top: 8px; justify-content: center; color: #17130b; }
+@media (max-width: 1000px) {
+  .desk-nav { display: none; }
+  .mnav { display: block; }
+  .site-header .header-cta { margin-inline-start: auto; }
+  .site-header .header-cta + .mnav { margin-inline-start: 12px; }
+}
+@media (max-width: 720px) { .site-header .header-inner { min-height: 72px; padding: 0; } }
+
+/* ---------- Hero: reference-style type ---------- */
+.hero.hero-x { padding: 150px 0 190px; min-height: 0; }
+.hx-copy { width: min(620px, 50%); text-shadow: none; }
+.hx-title { font-family: 'Heebo', sans-serif; font-weight: 800; font-size: clamp(2.8rem, 5.4vw, 5.4rem); line-height: 1.04; letter-spacing: -0.025em; margin: 0 0 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbf3e2 45%, #e3c48a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.hx-sub { font-family: 'Heebo', sans-serif; font-weight: 300; font-size: clamp(1.6rem, 3vw, 2.7rem); line-height: 1.2; color: #f4ecdc; margin: 0 0 22px; letter-spacing: -0.01em; }
+.hx-lead { font-weight: 400; font-size: 1.15rem; color: #bfb5a2; margin: 0 0 40px; max-width: 560px; }
+.hx-primary, .hx-secondary { font-family: 'Heebo', sans-serif; font-weight: 700; font-size: 1.12rem; padding: 16px 36px; }
+.hero-x .quick-form { margin-top: 40px; max-width: 640px; }
+
+/* ---------- Photo: left half only, never behind text ---------- */
+.hx-photo { top: 0; bottom: 0; height: 100%; width: 50vw; inset-inline-end: 0; object-fit: cover; object-position: 45% 40%;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 55%, transparent 100%), linear-gradient(to top, transparent 0%, #000 28%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  mask-image: linear-gradient(to right, #000 0%, #000 55%, transparent 100%), linear-gradient(to top, transparent 0%, #000 28%); opacity: .95; }
+@media (min-width: 1500px) { .hx-photo { width: 48vw; } }
+
+/* Tablet & mobile: photo becomes a banner ABOVE the text (never underneath) */
+@media (max-width: 1000px) {
+  .hero.hero-x { padding: 0 0 150px; }
+  .hx-photo { display: block; position: relative; inset: auto; width: 100%; height: 300px; object-position: 50% 45%; opacity: 1;
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 45%); mask-image: linear-gradient(to top, transparent 0%, #000 45%); -webkit-mask-composite: source-over; mask-composite: add; }
+  .site-header.overlay { position: absolute; background: linear-gradient(180deg, rgba(7,7,7,.85), transparent); }
+  .hx-inner { margin-top: -30px; }
+  .hx-copy { width: 100%; }
+}
+@media (max-width: 720px) {
+  .hx-photo { display: block; height: 230px; }
+  .hx-title { font-size: 2.6rem; }
+  .hx-sub { font-size: 1.5rem; }
+}
+@media (min-width: 1001px) {
+  .hx-photo { object-fit: contain; object-position: 0% 55%; width: 52vw;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 60%, transparent 98%); mask-image: linear-gradient(to right, #000 0%, #000 60%, transparent 98%);
+    -webkit-mask-composite: source-over; mask-composite: add; }
+}
+@media (min-width: 1001px) {
+  .hero.hero-x { min-height: 760px; }
+  .hx-photo { top: 52%; bottom: auto; height: auto; width: 54vw; transform: translateY(-50%); object-fit: fill;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 55%, transparent 97%), linear-gradient(to bottom, transparent 0%, #000 20%, #000 75%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, #000 0%, #000 55%, transparent 97%), linear-gradient(to bottom, transparent 0%, #000 20%, #000 75%, transparent 100%);
+    mask-composite: intersect; }
+}
+@media (max-width: 1000px) {
+  .hx-photo { height: auto; margin-top: 76px; object-fit: fill; max-height: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%); }
+  .hx-inner { margin-top: 8px; }
+}
+@media (max-width: 720px) { .hx-photo { margin-top: 70px; height: auto; } }
+.mnav-panel { position: fixed; top: 80px; left: 12px; right: 12px; width: auto; inset-inline-end: auto; }
+@media (min-width: 600px) { .mnav-panel { left: 24px; right: auto; width: 320px; } }
