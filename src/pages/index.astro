@@ -72,15 +72,17 @@ const faq = [
         <p class="eyebrow">השירותים שלנו</p>
         <h2>איך אנחנו יכולים לעזור</h2>
       </div>
-      <div class="grid grid-services">
-        {SERVICES.map((s) => (
-          <a class="card" href={`/services/${s.slug}/`}>
-            <div class="card-icon"><Icon name={s.icon} size={28} /></div>
-            <h3>{s.title}</h3>
-            <p>{s.short}</p>
-            <span class="more">לפרטים ←</span>
-          </a>
-        ))}
+      <div class="services-panel">
+        <div class="grid grid-services">
+          {SERVICES.map((s) => (
+            <a class="card" href={`/services/${s.slug}/`}>
+              <div class="card-icon"><Icon name={s.icon} size={28} /></div>
+              <h3>{s.title}</h3>
+              <p>{s.short}</p>
+              <span class="more">לפרטים ←</span>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -106,13 +108,28 @@ const faq = [
   </section>
 
   <section class="section">
-    <div class="container calc-teaser">
-      <div class="calc-teaser-icon"><Icon name="calc" size={40} /></div>
+    <div class="container numbers">
       <div>
+        <p class="eyebrow">במספרים</p>
         <h2>כמה תחסכו מאיחוד הלוואות?</h2>
-        <p>הזינו את ההלוואות שלכם וקבלו תוך דקה השוואה בין ההחזר החודשי והעלות הכוללת – לפני ואחרי.</p>
+        <p>שלוש הלוואות, שלושה החזרים, שלוש ריביות – או החזר אחד ברור. במחשבון שלנו מזינים את ההלוואות ורואים תוך דקה את ההחזר החודשי <strong>וגם</strong> את העלות הכוללת, לפני ואחרי.</p>
+        <a class="btn" href="/tools/loan-consolidation-calculator/">לנסות את המחשבון</a>
+        <p class="numbers-note">הדוגמה בכרטיסים להמחשה בלבד: 3 הלוואות בסך 60,000 ₪, איחוד בריבית 9% ל־36 חודשים, לוח שפיצר, ללא עמלות.</p>
       </div>
-      <a class="btn" href="/tools/loan-consolidation-calculator/">למחשבון</a>
+      <div class="numbers-visual" aria-label="דוגמה: החזר חודשי לפני ואחרי איחוד">
+        <span class="ui-badge">דוגמה</span>
+        <div class="ui-card before">
+          <h3>היום – 3 הלוואות</h3>
+          <div class="ui-row"><small>החזר חודשי</small><b>₪2,465</b></div>
+          <div class="ui-bar"><i></i></div>
+        </div>
+        <div class="ui-card after">
+          <h3>אחרי איחוד</h3>
+          <div class="ui-row"><small>החזר חודשי</small><b>₪1,908</b></div>
+          <div class="ui-bar"><i></i></div>
+          <div class="ui-row" style="margin-top:10px"><small>חיסכון כולל משוער</small><b style="font-size:1.2rem;color:var(--green-dark)">₪2,400</b></div>
+        </div>
+      </div>
     </div>
   </section>
 
