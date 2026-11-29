@@ -3,9 +3,16 @@ import '../styles/global.css';
 import '../styles/luxury.css';
 import '../styles/type.css';
 import '../styles/hero-final.css';
+import '../styles/mega.css';
 import { SITE, NAV, SOCIAL } from '../consts';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
+import { SERVICES } from '../data/services';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.updated.valueOf() - a.data.updated.valueOf()
+);
 
 interface Props {
   title: string;
@@ -68,14 +75,84 @@ const path = Astro.url.pathname;
           <span class="logo-text"><span>{SITE.name}</span><small>CREDIT PREMIUM</small></span>
         </a>
         <nav aria-label="ניווט ראשי" class="desk-nav">
-          <ul class="nav">
-            {NAV.map((n) => (
-              <li>
-                <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>
-              </li>
-            ))}
+          <ul class="nav mega-nav">
+            <li><a href="/" class="top-link" aria-current={path === '/' ? 'page' : undefined}>בית</a></li>
+
+            <li class="has-mega">
+              <a href="/services/" class="top-link" aria-haspopup="true" aria-current={path.startsWith('/services/') ? 'page' : undefined}>שירותים <span class="chev" aria-hidden="true"></span></a>
+              <div class="mega mega-wide">
+                <div class="mega-list">
+                  {SERVICES.map((s) => (
+                    <a href={`/services/${s.slug}/`} class="mega-row">
+                      <span class="mega-ico"><Icon name={s.icon} size={22} /></span>
+                      <span class="mega-txt"><b>{s.title}</b><small>{s.short}</small></span>
+                      <span class="mega-go" aria-hidden="true">←</span>
+                    </a>
+                  ))}
+                  <a href="/services/" class="mega-more">כל השירותים ←</a>
+                </div>
+                <div class="mega-feature">
+                  <span class="mf-tag">מומלץ להתחיל כאן</span>
+                  <b class="mf-big">שיחת היכרות</b>
+                  <p>בודקים יחד את המצב, מסבירים מה האפשרויות – ומחליטים בלי לחץ. ללא עלות וללא התחייבות.</p>
+                  <div class="mf-actions">
+                    <a class="btn btn-sm" href="/#lead">לבדיקה ללא עלות</a>
+                    <a class="btn btn-sm mf-ghost" href={`tel:${SITE.phone}`}>{SITE.phone}</a>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="has-mega">
+              <a href="/blog/" class="top-link" aria-haspopup="true" aria-current={path.startsWith('/blog/') ? 'page' : undefined}>מדריכים <span class="chev" aria-hidden="true"></span></a>
+              <div class="mega mega-cards">
+                {posts.slice(0, 4).map((p, i) => (
+                  <a href={`/blog/${p.id}/`} class={`mega-card glow-${i % 4}`}>
+                    <span class="mega-ico"><Icon name={['shield', 'layers', 'alert', 'trend'][i % 4] as any} size={20} /></span>
+                    <b>{p.data.title.split(':')[0]}</b>
+                    <small>{p.data.description.slice(0, 70)}…</small>
+                  </a>
+                ))}
+                <a href="/blog/" class="mega-more span-2">לכל המדריכים ←</a>
+              </div>
+            </li>
+
+            <li class="has-mega">
+              <a href="/tools/loan-consolidation-calculator/" class="top-link" aria-haspopup="true" aria-current={path.startsWith('/tools/') ? 'page' : undefined}>כלים <span class="chev" aria-hidden="true"></span></a>
+              <div class="mega mega-cards mega-narrow">
+                <a href="/tools/loan-consolidation-calculator/" class="mega-card glow-0">
+                  <span class="mega-ico"><Icon name="calc" size={20} /></span>
+                  <b>מחשבון איחוד הלוואות</b>
+                  <small>לפני ואחרי – החזר חודשי ועלות כוללת</small>
+                </a>
+                <a href="/services/bdi/" class="mega-card glow-2">
+                  <span class="mega-ico"><Icon name="check" size={20} /></span>
+                  <b>בדיקת דוח אשראי</b>
+                  <small>מה כתוב בדוח ומה משפיע על הדירוג</small>
+                </a>
+              </div>
+            </li>
+
+            <li class="has-mega">
+              <a href="/about/" class="top-link" aria-haspopup="true" aria-current={path === '/about/' || path === '/commitments/' ? 'page' : undefined}>אודות <span class="chev" aria-hidden="true"></span></a>
+              <div class="mega mega-cards mega-narrow">
+                <a href="/about/" class="mega-card glow-1">
+                  <span class="mega-ico"><Icon name="phone" size={20} /></span>
+                  <b>מי אני</b>
+                  <small>{SITE.owner.name} – {SITE.owner.title}</small>
+                </a>
+                <a href="/commitments/" class="mega-card glow-3">
+                  <span class="mega-ico"><Icon name="shield" size={20} /></span>
+                  <b>ההתחייבויות שלנו</b>
+                  <small>שקיפות, דיסקרטיות, בלי הבטחות שווא</small>
+                </a>
+              </div>
+            </li>
+
+            <li><a href="/contact/" class="top-link" aria-current={path === '/contact/' ? 'page' : undefined}>צור קשר</a></li>
           </ul>
         </nav>
+        <div class="page-dim" aria-hidden="true"></div>
         <a class="btn btn-sm header-cta" href={`tel:${SITE.phone}`}>{SITE.phone}</a>
         <details class="mnav">
           <summary aria-label="פתיחת תפריט"><span></span><span></span><span></span></summary>
@@ -117,6 +194,23 @@ const path = Astro.url.pathname;
         <br />© {new Date().getFullYear()} {SITE.name}
       </div>
     </footer>
+
+    <button class="to-top" type="button" aria-label="חזרה לראש העמוד">↑</button>
+    <script>
+      // כותרת מקבלת רקע כשגוללים; כפתור "חזרה למעלה"
+      const header = document.querySelector('.site-header');
+      const toTop = document.querySelector<HTMLButtonElement>('.to-top')!;
+      const onScroll = () => {
+        const y = window.scrollY;
+        header?.classList.toggle('scrolled', y > 40);
+        toTop.classList.toggle('show', y > 600);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      // נגישות: Esc סוגר תפריט פתוח
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') (document.activeElement as HTMLElement)?.blur(); });
+    </script>
 
     <nav class="mobile-bar" aria-label="יצירת קשר מהירה">
       <a class="mb-call" href={`tel:${SITE.phone}`}><Icon name="phone" size={20} /> התקשרו עכשיו</a>
