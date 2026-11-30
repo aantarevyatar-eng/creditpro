@@ -12,7 +12,7 @@ const { heading, text } = Astro.props;
       {text && <span>{text}</span>}
     </div>
     <div class="cta-strip-actions">
-      <a class="btn" href={`tel:${SITE.phone}`}><Icon name="phone" size={18} /> {SITE.phone}</a>
+      <a class="btn" href={`tel:+${SITE.phoneIntl}`}><Icon name="phone" size={18} /> {SITE.phone}</a>
       <a class="btn btn-ghost" href="/contact/">השאירו פרטים</a>
     </div>
   </div>

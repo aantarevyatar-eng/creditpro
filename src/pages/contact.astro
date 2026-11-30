@@ -20,7 +20,7 @@ import { breadcrumbSchema } from '../lib/schema';
     <div class="container hero-grid" style="align-items:start">
       <div class="prose">
         <h2>דרכי התקשרות</h2>
-        <p>טלפון: <a href={`tel:${SITE.phone}`} dir="ltr">{SITE.phone}</a></p>
+        <p>טלפון: <a href={`tel:+${SITE.phoneIntl}`} dir="ltr">{SITE.phone}</a></p>
         <p>וואטסאפ: <a href={`https://wa.me/${SITE.phoneIntl}`} target="_blank" rel="noopener">שלחו הודעה</a></p>
         {SITE.emailActive && <p>מייל: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>}
         <p>שעות פעילות: {SITE.hours}</p>
