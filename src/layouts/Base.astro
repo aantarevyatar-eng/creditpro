@@ -72,7 +72,7 @@ const path = Astro.url.pathname;
       <div class="container header-inner">
         <a href="/" class="logo" aria-label={`${SITE.name}, דף הבית`}>
           <Logo />
-          <span class="logo-text"><span>{SITE.name}</span><small>CREDIT PREMIUM</small></span>
+          <span class="logo-en">Credit Premium</span>
         </a>
         <nav aria-label="ניווט ראשי" class="desk-nav">
           <ul class="nav mega-nav">
@@ -171,7 +171,7 @@ const path = Astro.url.pathname;
     <footer class="site-footer">
       <div class="container footer-grid">
         <div>
-          <div class="logo"><Logo /><span>{SITE.name}</span></div>
+          <div class="logo"><Logo /><span class="logo-en">Credit Premium</span></div>
           <p>{SITE.tagline}</p>
           <p>טלפון: <a href={`tel:+${SITE.phoneIntl}`}>{SITE.phone}</a><br />{SITE.emailActive && <>מייל: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /></>}{SITE.hours}<br />שירות ב{SITE.area}, {SITE.serviceMode}</p>
         </div>

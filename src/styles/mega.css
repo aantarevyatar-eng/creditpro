@@ -103,3 +103,36 @@
 .hero-x .quick-row .btn,
 .quick-row .btn { flex: none; width: 100%; padding: 13px 18px; font-size: 1rem; justify-content: center; }
 @media (max-width: 1000px) { .hero-x .quick-form { max-width: none; } }
+
+/* ===== Softer palette: lighter charcoal instead of black, muted champagne gold ===== */
+:root {
+  --gold: #e2cc9c;
+  --green: #c4a670; --green-dark: #9a7d4a;
+  --gold-grad: linear-gradient(135deg, #f8efdc 0%, #e8d4a8 45%, #cdb07a 100%);
+  --gold-text: linear-gradient(180deg, #fffaf0 0%, #f0dfba 50%, #d4b67f 100%);
+  --night: #1a1a1d; --night-2: #222226; --navy: #1d1d20; --navy-2: #26262a;
+  --bg: #fbf9f4; --bg-soft: #f4efe5; --line: #e9e1d1;
+  --marble:
+    radial-gradient(ellipse 90% 60% at 15% 20%, rgba(255,255,255,.05), transparent 60%),
+    linear-gradient(115deg, transparent 38%, rgba(255,255,255,.055) 40%, transparent 42%),
+    linear-gradient(70deg, transparent 62%, rgba(255,255,255,.04) 63%, transparent 64.5%),
+    linear-gradient(180deg, #202024 0%, #18181b 100%);
+}
+.hero.hero-x { background: #18181b; }
+.hx-title { background: linear-gradient(180deg, #fffaf0 0%, #f0dfba 55%, #d4b67f 100%); -webkit-background-clip: text; background-clip: text; }
+.btn { box-shadow: 0 6px 18px rgba(196,166,112,.18); }
+.hx-lead { color: #cfc6b4; }
+.hero-x .quick-row { background: rgba(255,255,255,.035); border-color: rgba(226,204,156,.4); }
+
+/* Hero headline: smaller, calmer */
+.hero .hx-title.hx-title-sm { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.2; font-weight: 700; margin-bottom: 14px; }
+.hero .hx-sub { font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 400; }
+@media (max-width: 1000px) {
+  .hero .hx-title.hx-title-sm { font-size: 1.85rem; }
+  .hero .hx-sub { font-size: 1.15rem; }
+}
+
+/* Logo: English wordmark only */
+.logo-en { font-family: 'Cinzel', serif; font-weight: 600; font-size: 1.45rem; letter-spacing: .08em; white-space: nowrap; direction: ltr;
+  background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+@media (max-width: 480px) { .logo-en { font-size: 1.15rem; letter-spacing: .05em; } }
