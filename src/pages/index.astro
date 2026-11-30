@@ -13,6 +13,10 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf())
   .slice(0, 3);
 
+// המלצות אמיתיות של לקוחות (באישורם). הסקשן מוצג רק כשיש כאן לפחות אחת.
+// לדוגמה: { text: '...', name: 'דנה, חיפה' }
+const TESTIMONIALS: { text: string; name: string }[] = [];
+
 const faq = [
   { q: 'כמה עולה שיחת ההיכרות?', a: 'שיחת ההיכרות הראשונה היא ללא עלות וללא התחייבות. בשיחה נבין את המצב ונגיד בכנות אם ואיך אפשר לעזור.' },
   { q: 'אני כבר בהוצאה לפועל, עוד אפשר לעזור?', a: 'כן. גם אחרי פתיחת תיקים אפשר בדרך כלל להגיע להסדר מוסכם, לבקש צו תשלומים לפי יכולת או איחוד תיקים, ובתיקים ישנים לבחון סגירה לפי תקנה 126(ד).' },
@@ -21,31 +25,36 @@ const faq = [
   { q: 'האם הפרטים שלי נשמרים בסודיות?', a: 'בהחלט. המידע משמש רק לטיפול בפנייה שלכם ולא מועבר לאף גורם ללא הסכמתכם.' },
 ];
 ---
-<Base title="דף הבית" schema={[faqSchema(faq)]} overlayHeader>
+<Base title="דף הבית" schema={[faqSchema(faq)]}>
   <section class="hero hero-x">
-    <img class="hx-photo" src="/hero-brand.webp" alt="" width="1254" height="652" fetchpriority="high" decoding="async" />
     <div class="container hx-inner">
       <div class="hx-copy">
-        <h1 class="hx-title hx-title-sm">סורבתם להלוואה, לכרטיס אשראי<br />או למשכנתא?</h1>
+        <p class="eyebrow">ייעוץ אשראי ופתרונות חוב</p>
+        <h1 class="hx-title">סורבתם להלוואה, לכרטיס אשראי או למשכנתא?</h1>
         <p class="hx-sub">לא יודעים מה הסיבה? הגעתם למקום הנכון.</p>
-        <p class="hx-lead">תיקון נתונים שליליים בBDI, ייעוץ פיננסי, סגירת תיקי הוצאה לפועל והסדרי חוב, במקום אחד.</p>
+        <p class="hx-lead">נבדוק איתכם את דוח האשראי, נסביר מה עומד מאחורי הסירוב, ונבנה תוכנית מסודרת: תיקון נתונים שגויים בBDI, ייעוץ פיננסי, סגירת תיקי הוצאה לפועל והסדרי חוב.</p>
+        <ul class="hx-points">
+          <li><Icon name="check" size={22} /> שיחת היכרות ראשונה ללא עלות</li>
+          <li><Icon name="check" size={22} /> ליווי אישי ישירות מול היועץ</li>
+          <li><Icon name="check" size={22} /> מחיר שקוף, בלי הבטחות שווא</li>
+        </ul>
         <div class="hx-actions">
-          <a class="btn hx-primary" href="#lead">לבדיקה ללא עלות <span aria-hidden="true">⇄</span></a>
-          <a class="btn hx-secondary" href="/tools/loan-consolidation-calculator/">למחשבון ההלוואות <Icon name="calc" size={18} /></a>
+          <a class="btn" href={`tel:+${SITE.phoneIntl}`}><Icon name="phone" size={18} /> {SITE.phone}</a>
+          <a class="btn hx-secondary" href="/tools/loan-consolidation-calculator/"><Icon name="calc" size={18} /> מחשבון הלוואות</a>
         </div>
-        <LeadForm inline />
+      </div>
+      <div class="hx-form" id="lead">
+        <LeadForm heading="בדיקה ראשונית ללא עלות" />
       </div>
     </div>
   </section>
 
-  <section class="section" id="lead">
-    <div class="container lead-band">
-      <div>
-        <p class="eyebrow">בדיקה ראשונית</p>
-        <h2>ספרו לנו מה המצב, נחזור אליכם עם כיוון ברור</h2>
-        <p>שיחת היכרות ללא עלות וללא התחייבות, בטלפון או בזום. אתם מדברים ישירות איתי, {SITE.owner.name}.</p>
-      </div>
-      <LeadForm />
+  <section class="trust" aria-label="למה אנחנו">
+    <div class="container trust-row">
+      <div class="trust-item"><Icon name="phone" size={20} /> שירות בטלפון ובזום, בכל הארץ</div>
+      <div class="trust-item"><Icon name="lock" size={20} /> דיסקרטיות מלאה</div>
+      <div class="trust-item"><Icon name="shield" size={20} /> פעולה בדרך חוקית בלבד</div>
+      <div class="trust-item"><Icon name="clock" size={20} /> {SITE.hours}</div>
     </div>
   </section>
 
@@ -139,20 +148,19 @@ const faq = [
     </div>
   </section>
 
-  <section class="section section-soft">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">לקוחות מספרים</p>
-        <h2>מה אומרים עלינו</h2>
-        <span class="placeholder-note">TODO: להחליף בהמלצות אמיתיות של לקוחות (באישורם)</span>
+  {TESTIMONIALS.length > 0 && (
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">לקוחות מספרים</p>
+          <h2>מה אומרים עלינו</h2>
+        </div>
+        <div class="grid grid-3">
+          {TESTIMONIALS.map((q) => <blockquote class="card quote"><p>"{q.text}"</p><footer>{q.name}</footer></blockquote>)}
+        </div>
       </div>
-      <div class="grid grid-3">
-        <blockquote class="card quote"><p>"כאן תופיע המלצה אמיתית של לקוח."</p><footer>שם הלקוח, עיר</footer></blockquote>
-        <blockquote class="card quote"><p>"כאן תופיע המלצה אמיתית של לקוח."</p><footer>שם הלקוח, עיר</footer></blockquote>
-        <blockquote class="card quote"><p>"כאן תופיע המלצה אמיתית של לקוח."</p><footer>שם הלקוח, עיר</footer></blockquote>
-      </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   {posts.length > 0 && (
     <section class="section">

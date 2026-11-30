@@ -1,9 +1,5 @@
 ---
-import '../styles/global.css';
-import '../styles/luxury.css';
-import '../styles/type.css';
-import '../styles/hero-final.css';
-import '../styles/mega.css';
+import '../styles/site.css';
 import { SITE, NAV, SOCIAL } from '../consts';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
@@ -64,7 +60,7 @@ const path = Astro.url.pathname;
     <meta property="og:site_name" content={SITE.name} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Cinzel:wght@500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Cinzel:wght@500;600&display=swap" rel="stylesheet" />
     {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>
@@ -72,7 +68,7 @@ const path = Astro.url.pathname;
     <header class:list={['site-header', { overlay: overlayHeader }]}>
       <div class="container header-inner">
         <a href="/" class="logo" aria-label={`${SITE.name}, דף הבית`}>
-          <Logo />
+          <Logo variant="navy" />
           <span class="logo-en">Credit Premium</span>
         </a>
         <nav aria-label="ניווט ראשי" class="desk-nav">
@@ -172,7 +168,7 @@ const path = Astro.url.pathname;
     <footer class="site-footer">
       <div class="container footer-grid">
         <div>
-          <div class="logo"><Logo /><span class="logo-en">Credit Premium</span></div>
+          <div class="logo"><Logo variant="light" /><span class="logo-en">Credit Premium</span></div>
           <p>{SITE.tagline}</p>
           <p>טלפון: <a href={`tel:+${SITE.phoneIntl}`}>{SITE.phone}</a><br />{SITE.emailActive && <>מייל: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /></>}{SITE.hours}<br />שירות ב{SITE.area}, {SITE.serviceMode}</p>
         </div>

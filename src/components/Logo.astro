@@ -1,6 +1,6 @@
 ---
-// מונוגרמת CP של המותג (מתוך קובץ הלוגו), בגוון זהב לרקע כהה
-interface Props { size?: number; variant?: 'gold' | 'navy' }
+// מונוגרמת CP של המותג (מתוך קובץ הלוגו), navy לרקע בהיר, light לרקע כהה
+interface Props { size?: number; variant?: 'gold' | 'navy' | 'light' }
 const { size = 46, variant = 'gold' } = Astro.props;
 ---
 <img class="logo-mark-img" src={`/logo-cp-${variant}.png`} alt="" width={Math.round(size * 0.937)} height={size} decoding="async" />
