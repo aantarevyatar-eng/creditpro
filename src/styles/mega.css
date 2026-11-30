@@ -141,3 +141,25 @@
 .logo-mark-img { display: block; height: 46px; width: auto; }
 .site-footer .logo-mark-img { height: 40px; }
 @media (max-width: 480px) { .logo-mark-img { height: 38px; } }
+
+/* ===== Soft navy palette (matches the new CP logo) instead of black ===== */
+:root {
+  --night: #1e2d47; --night-2: #26385a; --navy: #1e2d47; --navy-2: #26385a;
+  --marble:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(240,220,176,.08), transparent 60%),
+    linear-gradient(115deg, transparent 38%, rgba(255,255,255,.04) 40%, transparent 42%),
+    linear-gradient(180deg, #24355a 0%, #1e2d47 100%);
+}
+.hero.hero-x { background: #1e2d47; }
+.site-header { background: rgba(30,45,71,.96); }
+.site-header.scrolled, .site-header.overlay.scrolled,
+.site-header:has(.has-mega:hover), .site-header:has(.has-mega:focus-within) { background: rgba(30,45,71,.97); }
+@media (max-width: 1000px) { .site-header.overlay { background: linear-gradient(180deg, rgba(30,45,71,.9), transparent); } }
+.page-dim { background: rgba(16,26,44,.5); }
+.mega { background: linear-gradient(180deg, rgba(38,56,90,.98), rgba(30,45,71,.98)); }
+.mega .feature, .mega-feature { background: radial-gradient(ellipse 80% 70% at 85% 0%, rgba(226,204,156,.2), transparent 60%), linear-gradient(180deg, #2a3d61, #22324f); }
+.mega-cards a, .mega-card { background: linear-gradient(180deg, #2a3d61, #22324f); }
+.mnav-panel { background: #22324f; }
+.to-top { background: #22324f; } .to-top:hover { background: #2a3d61; }
+.hx-secondary { background: rgba(30,45,71,.5); }
+.hero-x .quick-row { background: rgba(255,255,255,.05); }
