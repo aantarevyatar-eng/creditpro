@@ -136,3 +136,8 @@
 .logo-en { font-family: 'Cinzel', serif; font-weight: 600; font-size: 1.45rem; letter-spacing: .08em; white-space: nowrap; direction: ltr;
   background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 @media (max-width: 480px) { .logo-en { font-size: 1.15rem; letter-spacing: .05em; } }
+
+/* New CP monogram image */
+.logo-mark-img { display: block; height: 46px; width: auto; }
+.site-footer .logo-mark-img { height: 40px; }
+@media (max-width: 480px) { .logo-mark-img { height: 38px; } }
