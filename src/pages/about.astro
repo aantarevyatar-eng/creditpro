@@ -15,14 +15,14 @@ const personSchema = {
 ---
 <Base
   title="אודות"
-  description={`הכירו את ${SITE.name} – ${SITE.owner.name}, ${SITE.owner.title}.`}
+  description={`הכירו את ${SITE.name}, ${SITE.owner.name}, ${SITE.owner.title}.`}
   schema={[personSchema, breadcrumbSchema([{ name: 'בית', path: '/' }, { name: 'אודות', path: '/about/' }])]}
 >
   <header class="page-head">
     <div class="container">
       <nav class="breadcrumbs" aria-label="פירורי לחם"><a href="/">בית</a> / אודות</nav>
       <h1>נעים להכיר</h1>
-      <p>{SITE.owner.name} – {SITE.owner.title}</p>
+      <p>{SITE.owner.name}, {SITE.owner.title}</p>
     </div>
   </header>
   <section class="section">
@@ -31,7 +31,7 @@ const personSchema = {
       <p>{SITE.owner.bio}</p>
       <h2>למה אצלי?</h2>
       <ul>
-        <li><strong>יועץ אחד, קשר ישיר:</strong> מהשיחה הראשונה ועד הסוף – אתם מדברים איתי, לא עם מוקד.</li>
+        <li><strong>יועץ אחד, קשר ישיר:</strong> מהשיחה הראשונה ועד הסוף, אתם מדברים איתי, לא עם מוקד.</li>
         <li><strong>שקיפות:</strong> מציגים את המספרים המלאים לפני כל החלטה.</li>
         <li><strong>בלי הבטחות ריקות:</strong> אומרים בכנות מה אפשרי ומה לא.</li>
         <li><strong>נוח לכם:</strong> שירות ב{SITE.area}, {SITE.serviceMode}.</li>

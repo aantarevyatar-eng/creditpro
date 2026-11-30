@@ -1,8 +1,8 @@
 // Cloudflare Pages Function: POST /api/lead
-// מקבל פנייה מהטופס באתר ומעביר אותה ל-CRM בצד השרת, כך שהמפתח לא נחשף בדפדפן.
+// מקבל פנייה מהטופס באתר ומעביר אותה לCRM בצד השרת, כך שהמפתח לא נחשף בדפדפן.
 // הגדרות (Cloudflare Pages → Settings → Variables and Secrets):
-//   CRM_INTAKE_URL   – כתובת הבסיס של ה-CRM, למשל https://crm.creditpremium.co.il
-//   CRM_LEAD_SECRET  – המפתח מתוך ה-CRM: הגדרות → "קליטת לידים אוטומטית"
+//   CRM_INTAKE_URL, כתובת הבסיס של הCRM, למשל https://crm.creditpremium.co.il
+//   CRM_LEAD_SECRET, המפתח מתוך הCRM: הגדרות → "קליטת לידים אוטומטית"
 
 const TOPICS = ['איחוד הלוואות', 'הסדרי חובות', 'אשראי לעסקים', 'שיפור דירוג אשראי', 'משהו אחר'];
 const str = (v, max) => String(v ?? '').trim().slice(0, max);
@@ -45,7 +45,7 @@ export async function onRequestPost({ request, env }) {
   let res;
   try {
     res = await send();
-    if (res.status >= 500) res = await send(); // ניסיון חוזר אחד – בטוח, כפילויות מסומנות ב-CRM
+    if (res.status >= 500) res = await send(); // ניסיון חוזר אחד, בטוח, כפילויות מסומנות בCRM
   } catch {
     return json({ ok: false, error: 'crm_unreachable' }, 502);
   }

@@ -9,7 +9,7 @@ const blog = defineCollection({
     description: z.string().max(170),
     published: z.coerce.date(),
     updated: z.coerce.date(),
-    // תשובה קצרה בראש המדריך – החלק שמנועי AI הכי אוהבים לצטט
+    // תשובה קצרה בראש המדריך, החלק שמנועי AI הכי אוהבים לצטט
     tldr: z.string(),
     // קישור לעמוד השירות הרלוונטי (slug מתוך services.ts)
     service: z.string().optional(),

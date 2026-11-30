@@ -6,9 +6,9 @@ import { SITE } from '../../consts';
 import { faqSchema, breadcrumbSchema } from '../../lib/schema';
 
 const faq = [
-  { q: 'איך המחשבון מחשב את ההחזר החודשי?', a: 'המחשבון משתמש בלוח שפיצר – החזר חודשי קבוע הכולל קרן וריבית – לפי היתרה, הריבית השנתית ומספר החודשים שנותרו בכל הלוואה.' },
-  { q: 'האם התוצאה מדויקת?', a: 'התוצאה היא הערכה. היא לא כוללת עמלות פירעון מוקדם, עמלות פתיחת תיק, הצמדה למדד או שינויי ריבית. לבדיקה מדויקת – פנו אלינו.' },
-  { q: 'למה ההחזר החודשי יורד אבל העלות הכוללת עולה?', a: 'כשמאריכים את תקופת ההלוואה, כל החזר קטן יותר – אבל משלמים ריבית על יותר חודשים. לכן חשוב להשוות גם את סך כל התשלומים.' },
+  { q: 'איך המחשבון מחשב את ההחזר החודשי?', a: 'המחשבון משתמש בלוח שפיצר, החזר חודשי קבוע הכולל קרן וריבית, לפי היתרה, הריבית השנתית ומספר החודשים שנותרו בכל הלוואה.' },
+  { q: 'האם התוצאה מדויקת?', a: 'התוצאה היא הערכה. היא לא כוללת עמלות פירעון מוקדם, עמלות פתיחת תיק, הצמדה למדד או שינויי ריבית. לבדיקה מדויקת, פנו אלינו.' },
+  { q: 'למה ההחזר החודשי יורד אבל העלות הכוללת עולה?', a: 'כשמאריכים את תקופת ההלוואה, כל החזר קטן יותר, אבל משלמים ריבית על יותר חודשים. לכן חשוב להשוות גם את סך כל התשלומים.' },
 ];
 
 const appSchema = {
@@ -32,7 +32,7 @@ const appSchema = {
     <div class="container">
       <nav class="breadcrumbs" aria-label="פירורי לחם"><a href="/">בית</a> / מחשבון איחוד הלוואות</nav>
       <h1>מחשבון איחוד הלוואות</h1>
-      <p>הזינו את ההלוואות הקיימות ואת תנאי ההלוואה החדשה – וראו מה קורה להחזר החודשי ולעלות הכוללת.</p>
+      <p>הזינו את ההלוואות הקיימות ואת תנאי ההלוואה החדשה, וראו מה קורה להחזר החודשי ולעלות הכוללת.</p>
     </div>
   </header>
 
@@ -56,8 +56,8 @@ const appSchema = {
         <table>
           <thead><tr><th></th><th>היום</th><th>אחרי איחוד</th></tr></thead>
           <tbody>
-            <tr><th>החזר חודשי</th><td id="r-cur-m">–</td><td id="r-new-m">–</td></tr>
-            <tr><th>סך כל התשלומים</th><td id="r-cur-t">–</td><td id="r-new-t">–</td></tr>
+            <tr><th>החזר חודשי</th><td id="r-cur-m">0</td><td id="r-new-m">0</td></tr>
+            <tr><th>סך כל התשלומים</th><td id="r-cur-t">0</td><td id="r-new-t">0</td></tr>
           </tbody>
         </table>
         <p id="r-summary" class="calc-summary"></p>
@@ -70,7 +70,7 @@ const appSchema = {
   <section class="section section-soft">
     <div class="narrow prose">
       <h2>איך משתמשים בתוצאה?</h2>
-      <p>אם <strong>גם ההחזר החודשי וגם העלות הכוללת יורדים</strong> – איחוד כנראה משתלם, בתנאי שהעמלות לא מבטלות את החיסכון. אם <strong>רק ההחזר החודשי יורד</strong> – אתם קונים "אוויר לנשימה" במחיר של ריבית נוספת. זו יכולה להיות החלטה נכונה, אבל כדאי לקבל אותה במודע.</p>
+      <p>אם <strong>גם ההחזר החודשי וגם העלות הכוללת יורדים</strong>, איחוד כנראה משתלם, בתנאי שהעמלות לא מבטלות את החיסכון. אם <strong>רק ההחזר החודשי יורד</strong>, אתם קונים "אוויר לנשימה" במחיר של ריבית נוספת. זו יכולה להיות החלטה נכונה, אבל כדאי לקבל אותה במודע.</p>
       <p>להסבר מלא: <a href="/blog/loan-consolidation-guide/">המדריך לאיחוד הלוואות</a>.</p>
       <h2>שאלות נפוצות</h2>
       <Faq items={faq} />
@@ -78,7 +78,7 @@ const appSchema = {
   </section>
 
   <section class="section" id="calc-lead">
-    <div class="narrow"><LeadForm heading="שלחו פרטים – ונחשב איתכם במדויק" /></div>
+    <div class="narrow"><LeadForm heading="שלחו פרטים, ונחשב איתכם במדויק" /></div>
   </section>
 </Base>
 
@@ -141,18 +141,18 @@ const appSchema = {
     const set = (id: string, v: string) => (document.getElementById(id)!.textContent = v);
     const s = document.getElementById('r-summary')!;
     if (!bal || !newM) {
-      ['r-cur-m', 'r-new-m', 'r-cur-t', 'r-new-t'].forEach((id) => set(id, '–'));
+      ['r-cur-m', 'r-new-m', 'r-cur-t', 'r-new-t'].forEach((id) => set(id, '0'));
       s.className = 'calc-summary'; s.textContent = 'הזינו לפחות הלוואה אחת עם יתרה וחודשים.';
       return;
     }
     set('r-cur-m', fmt(curM)); set('r-new-m', fmt(newM)); set('r-cur-t', fmt(curT)); set('r-new-t', fmt(newT));
     const dM = curM - newM, dT = curT - newT;
-    if (dM >= 0 && dT >= 0) { s.className = 'calc-summary good'; s.textContent = `ההחזר החודשי יורד ב־${fmt(dM)} ואתם חוסכים כ־${fmt(dT)} בסך הכול.`; }
-    else if (dM > 0 && dT < 0) { s.className = 'calc-summary mixed'; s.textContent = `ההחזר החודשי יורד ב־${fmt(dM)}, אבל בסך הכול תשלמו כ־${fmt(-dT)} יותר.`; }
-    else { s.className = 'calc-summary bad'; s.textContent = 'בתנאים האלה האיחוד לא משתלם. נסו ריבית או תקופה אחרת – או דברו איתנו.'; }
+    if (dM >= 0 && dT >= 0) { s.className = 'calc-summary good'; s.textContent = `ההחזר החודשי יורד ב${fmt(dM)} ואתם חוסכים כ ${fmt(dT)} בסך הכול.`; }
+    else if (dM > 0 && dT < 0) { s.className = 'calc-summary mixed'; s.textContent = `ההחזר החודשי יורד ב${fmt(dM)}, אבל בסך הכול תשלמו כ ${fmt(-dT)} יותר.`; }
+    else { s.className = 'calc-summary bad'; s.textContent = 'בתנאים האלה האיחוד לא משתלם. נסו ריבית או תקופה אחרת, או דברו איתנו.'; }
   }
 
-  // דוגמה התחלתית – אותם מספרים כמו במדריך
+  // דוגמה התחלתית, אותם מספרים כמו במדריך
   addLoan('30000', '12', '36'); addLoan('20000', '15', '24'); addLoan('10000', '18', '24');
   document.getElementById('add-loan')!.addEventListener('click', () => { addLoan(); calc(); });
   document.getElementById('calc')!.addEventListener('input', calc);

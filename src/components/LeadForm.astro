@@ -2,7 +2,7 @@
 import { SITE } from '../consts';
 import Icon from './Icon.astro';
 interface Props { heading?: string; inline?: boolean }
-const { heading = 'בדיקת מצב ראשונית – ללא עלות', inline = false } = Astro.props;
+const { heading = 'בדיקת מצב ראשונית, ללא עלות', inline = false } = Astro.props;
 const uid = 'lf' + Math.random().toString(36).slice(2, 7);
 ---
 {inline ? (
@@ -37,8 +37,8 @@ const uid = 'lf' + Math.random().toString(36).slice(2, 7);
   <div class="field">
     <label for={`${uid}-topic`}>במה אפשר לעזור?</label>
     <select id={`${uid}-topic`} name="topic">
-      {/* הערכים חייבים להתאים לנושאים שה-CRM מכיר */}
-      <option value="שיפור דירוג אשראי">תיקון נתונים שליליים ב־BDI</option>
+      {/* הערכים חייבים להתאים לנושאים שהCRM מכיר */}
+      <option value="שיפור דירוג אשראי">תיקון נתונים שליליים בBDI</option>
       <option value="איחוד הלוואות">ייעוץ פיננסי / איחוד הלוואות</option>
       <option value="הסדרי חובות">סגירת תיק הוצאה לפועל</option>
       <option value="הסדרי חובות">הסדר חוב בהוצאה לפועל</option>
@@ -56,7 +56,7 @@ const uid = 'lf' + Math.random().toString(36).slice(2, 7);
 )}
 
 <script>
-  // שולח את הפנייה ל-/api/lead (שמעביר ל-CRM). אם זה נכשל – פותח וואטסאפ עם הפרטים, כדי שאף פנייה לא תלך לאיבוד.
+  // שולח את הפנייה ל/api/lead (שמעביר לCRM). אם זה נכשל, פותח וואטסאפ עם הפרטים, כדי שאף פנייה לא תלך לאיבוד.
   const params = new URLSearchParams(location.search);
   document.querySelectorAll<HTMLFormElement>('.lead-form').forEach((form) => {
     form.addEventListener('submit', async (e) => {
@@ -86,7 +86,7 @@ const uid = 'lf' + Math.random().toString(36).slice(2, 7);
           body: JSON.stringify(lead),
         });
         if (res.status === 422) {
-          // שגיאת אימות מה-CRM – הודעות בעברית שאפשר להציג לגולש
+          // שגיאת אימות מהCRM, הודעות בעברית שאפשר להציג לגולש
           const data = await res.json().catch(() => ({}));
           status.textContent = Object.values(data.fields || {}).join(' · ') || 'נא לבדוק את הפרטים ולנסות שוב.';
           return;

@@ -84,3 +84,22 @@
 .site-header .header-cta, .logo-text, .logo-text > span { white-space: nowrap; direction: rtl; }
 .site-header .header-cta { direction: ltr; flex: none; }
 @media (min-width: 1001px) and (max-width: 1180px) { .site-header .header-cta { display: none; } .mega-nav { max-width: none; } }
+
+/* ===== Hero quick form: fields stacked one under the other ===== */
+.hero-x .quick-form { max-width: 440px; }
+.hero-x .quick-row,
+.quick-row {
+  flex-direction: column; align-items: stretch; flex-wrap: nowrap;
+  gap: 12px; padding: 22px; border-radius: 16px;
+}
+.quick-row .quick-label { display: inline-flex !important; margin-bottom: 2px; }
+.hero-x .quick-row input,
+.quick-row input {
+  flex: none; width: 100%;
+  border: 1px solid rgba(217,184,116,.35); border-radius: 10px;
+  background: rgba(255,255,255,.04); padding: 13px 14px;
+}
+.quick-row input:focus { border-color: var(--gold); background: rgba(255,255,255,.07); }
+.hero-x .quick-row .btn,
+.quick-row .btn { flex: none; width: 100%; padding: 13px 18px; font-size: 1rem; justify-content: center; }
+@media (max-width: 1000px) { .hero-x .quick-form { max-width: none; } }

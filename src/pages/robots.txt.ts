@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { SITE } from '../consts';
 
-// מאפשרים במפורש גם לסורקים של מנועי AI – זה הבסיס ל-GEO
+// מאפשרים במפורש גם לסורקים של מנועי AI, זה הבסיס לGEO
 const aiBots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
 
 export const GET: APIRoute = () => {

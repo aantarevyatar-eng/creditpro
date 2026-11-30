@@ -1,4 +1,4 @@
-// llms.txt – סיכום של האתר בשביל מנועי AI (ChatGPT, Claude, Perplexity וכו').
+// llms.txt, סיכום של האתר בשביל מנועי AI (ChatGPT, Claude, Perplexity וכו').
 // נבנה אוטומטית מהשירותים ומהמדריכים, כך שכל מדריך חדש נכנס לבד.
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';

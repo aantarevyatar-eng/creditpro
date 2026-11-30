@@ -26,7 +26,7 @@ const { title, description = SITE.description, schema = [], ogType = 'website', 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const fullTitle = Astro.url.pathname === '/' ? `${SITE.name} | ${SITE.tagline}` : `${title} | ${SITE.name}`;
 
-// סימון מובנה של העסק – מופיע בכל עמוד
+// סימון מובנה של העסק, מופיע בכל עמוד
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'FinancialService',
@@ -70,7 +70,7 @@ const path = Astro.url.pathname;
     <a class="skip" href="#main">דלג לתוכן</a>
     <header class:list={['site-header', { overlay: overlayHeader }]}>
       <div class="container header-inner">
-        <a href="/" class="logo" aria-label={`${SITE.name} – דף הבית`}>
+        <a href="/" class="logo" aria-label={`${SITE.name}, דף הבית`}>
           <Logo />
           <span class="logo-text"><span>{SITE.name}</span><small>CREDIT PREMIUM</small></span>
         </a>
@@ -94,7 +94,7 @@ const path = Astro.url.pathname;
                 <div class="mega-feature">
                   <span class="mf-tag">מומלץ להתחיל כאן</span>
                   <b class="mf-big">שיחת היכרות</b>
-                  <p>בודקים יחד את המצב, מסבירים מה האפשרויות – ומחליטים בלי לחץ. ללא עלות וללא התחייבות.</p>
+                  <p>בודקים יחד את המצב, מסבירים מה האפשרויות, ומחליטים בלי לחץ. ללא עלות וללא התחייבות.</p>
                   <div class="mf-actions">
                     <a class="btn btn-sm" href="/#lead">לבדיקה ללא עלות</a>
                     <a class="btn btn-sm mf-ghost" href={`tel:${SITE.phone}`}>{SITE.phone}</a>
@@ -123,7 +123,7 @@ const path = Astro.url.pathname;
                 <a href="/tools/loan-consolidation-calculator/" class="mega-card glow-0">
                   <span class="mega-ico"><Icon name="calc" size={20} /></span>
                   <b>מחשבון איחוד הלוואות</b>
-                  <small>לפני ואחרי – החזר חודשי ועלות כוללת</small>
+                  <small>לפני ואחרי, החזר חודשי ועלות כוללת</small>
                 </a>
                 <a href="/services/bdi/" class="mega-card glow-2">
                   <span class="mega-ico"><Icon name="check" size={20} /></span>
@@ -139,7 +139,7 @@ const path = Astro.url.pathname;
                 <a href="/about/" class="mega-card glow-1">
                   <span class="mega-ico"><Icon name="phone" size={20} /></span>
                   <b>מי אני</b>
-                  <small>{SITE.owner.name} – {SITE.owner.title}</small>
+                  <small>{SITE.owner.name}, {SITE.owner.title}</small>
                 </a>
                 <a href="/commitments/" class="mega-card glow-3">
                   <span class="mega-ico"><Icon name="shield" size={20} /></span>
