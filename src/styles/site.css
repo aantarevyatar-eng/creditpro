@@ -1,6 +1,6 @@
 /* =====================================================================
    Credit Premium: one design system for the whole site.
-   Palette from the logo: deep navy + warm ivory/sand, copper accent.
+   Palette from the logo: deep navy + warm ivory/sand, calm blue accent.
    One type scale, one spacing scale, everything centered and aligned.
    ===================================================================== */
 :root {
@@ -8,9 +8,9 @@
   --brand: #1f3a5f;         /* navy (headings, icons, dark panels) */
   --brand-deep: #172d4b;    /* footer, CTA band */
   --brand-tint: #e9eff6;    /* light blue tint */
-  --accent: #b95a33;        /* copper: buttons, highlights */
-  --accent-hover: #a14c29;
-  --accent-soft: #f6e8e0;
+  --accent: #2e5283;        /* calm blue: buttons, highlights */
+  --accent-hover: #1f3a5f;
+  --accent-soft: #e3ebf5;
   --mint: #8fd3b6;
 
   /* neutrals */
@@ -70,7 +70,7 @@ p { margin: 0 0 1em; }
   text-decoration: none; cursor: pointer; white-space: nowrap;
   transition: background .15s, border-color .15s, color .15s, transform .15s, box-shadow .15s;
 }
-.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(185, 90, 51, .22); }
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(31, 58, 95, .22); }
 .btn-sm { padding: 10px 18px; font-size: .95rem; border-radius: 10px; }
 .btn-ghost, .hx-secondary { background: transparent; color: var(--brand); border-color: rgba(31, 58, 95, .35); }
 .btn-ghost:hover, .hx-secondary:hover { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: none; }
@@ -244,7 +244,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-co
 .numbers-visual .ui-row b[style] { color: var(--mint) !important; }
 .ui-bar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .12); margin-top: 10px; overflow: hidden; }
 .ui-bar i { display: block; height: 100%; border-radius: inherit; }
-.before .ui-bar i { width: 100%; background: #e8a27f; }
+.before .ui-bar i { width: 100%; background: #c9b494; }
 .after .ui-bar i { width: 77%; background: var(--mint); }
 
 /* stats */
