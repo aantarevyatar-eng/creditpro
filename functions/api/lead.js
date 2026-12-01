@@ -1,8 +1,9 @@
 // Cloudflare Pages Function: POST /api/lead
 // מקבל פנייה מהטופס באתר ומעביר אותה לCRM בצד השרת, כך שהמפתח לא נחשף בדפדפן.
-// הגדרות (Cloudflare Pages → Settings → Variables and Secrets):
-//   CRM_INTAKE_URL, כתובת הבסיס של הCRM, למשל https://crm.creditpremium.co.il
-//   CRM_LEAD_SECRET, המפתח מתוך הCRM: הגדרות → "קליטת לידים אוטומטית"
+// ברירת מחדל: ה-CRM ב-https://crm.creditpremium.co.il, נקודת הקליטה הציבורית (בלי מפתח).
+// אם מגדירים ב-Cloudflare Pages את CRM_LEAD_SECRET (מפתח מהגדרות ה-CRM), עוברים לקליטה עם מפתח.
+//   CRM_INTAKE_URL (לא חובה), כתובת הבסיס של ה-CRM
+//   CRM_LEAD_SECRET (לא חובה), המפתח מהגדרות ה-CRM
 
 const TOPICS = ['איחוד הלוואות', 'הסדרי חובות', 'אשראי לעסקים', 'שיפור דירוג אשראי', 'משהו אחר'];
 const str = (v, max) => String(v ?? '').trim().slice(0, max);
@@ -32,15 +33,16 @@ export async function onRequestPost({ request, env }) {
     source: 'website',
   };
   if (!lead.consent) return json({ ok: false, error: 'consent_required' }, 400);
-  if (!env.CRM_INTAKE_URL) return json({ ok: false, error: 'crm_not_configured' }, 503);
+  lead.full_name = lead.name;
+  lead.reason = lead.topic;
 
-  const url = env.CRM_INTAKE_URL.replace(/\/+$/, '') + '/api/intake/leads';
-  const send = () =>
-    fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Lead-Secret': env.CRM_LEAD_SECRET || '' },
-      body: JSON.stringify(lead),
-    });
+  const base = (env.CRM_INTAKE_URL || 'https://crm.creditpremium.co.il').replace(/\/+$/, '');
+  const keyed = Boolean(env.CRM_LEAD_SECRET);
+  const url = base + (keyed ? '/api/intake/leads' : '/api/public/website-lead');
+  const headers = { 'Content-Type': 'application/json' };
+  if (keyed) headers['X-Lead-Secret'] = env.CRM_LEAD_SECRET;
+  else headers.Origin = 'https://creditpremium.co.il'; // the public endpoint only accepts the site's own origin
+  const send = () => fetch(url, { method: 'POST', headers, body: JSON.stringify(lead) });
 
   let res;
   try {

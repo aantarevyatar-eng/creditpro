@@ -2,8 +2,8 @@
 export const SITE = {
   name: 'קרדיט פרימיום',
   nameEn: 'Credit Premium',
-  // הדומיין נקבע במשתנה הסביבה SITE_URL (בCloudflare Pages). עד שנבחר דומיין, כתובת הpages.dev.
-  url: ((typeof process !== 'undefined' && process.env.SITE_URL) || 'https://creditpro.pages.dev').replace(/\/+$/, ''),
+  // הדומיין הראשי של האתר (אפשר לדרוס במשתנה הסביבה SITE_URL)
+  url: ((typeof process !== 'undefined' && process.env.SITE_URL) || 'https://creditpremium.co.il').replace(/\/+$/, ''),
   tagline: 'תיקון נתוני BDI, הסדרי חוב וסגירת תיקי הוצאה לפועל',
   description:
     'קרדיט פרימיום, תיקון נתונים שליליים בBDI, ייעוץ פיננסי, סגירת תיקי הוצאה לפועל לפי תקנה 126(ד) והסדרי חוב בהוצאה לפועל. ליווי אישי, שיחת היכרות ללא עלות.',
