@@ -11,7 +11,7 @@ export const SITE = {
   phoneIntl: '972500000000',
   // המייל יוצג באתר רק כשemailActive=true (אחרי קניית הדומיין והגדרת הפניה לג'ימייל)
   email: 'info@creditpremium.co.il',
-  emailActive: false,
+  emailActive: true,
   area: 'כל הארץ',
   serviceMode: 'בטלפון, בזום ובפגישה לפי תיאום',
   owner: {
