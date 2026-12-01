@@ -39,7 +39,7 @@ export async function onRequestPost({ request, env }) {
   const base = (env.CRM_INTAKE_URL || 'https://crm.creditpremium.co.il').replace(/\/+$/, '');
   const keyed = Boolean(env.CRM_LEAD_SECRET);
   const url = base + (keyed ? '/api/intake/leads' : '/api/public/website-lead');
-  const headers = { 'Content-Type': 'application/json' };
+  const headers = { 'Content-Type': 'application/json; charset=utf-8' };
   if (keyed) headers['X-Lead-Secret'] = env.CRM_LEAD_SECRET;
   else headers.Origin = 'https://creditpremium.co.il'; // the public endpoint only accepts the site's own origin
   const send = () => fetch(url, { method: 'POST', headers, body: JSON.stringify(lead) });

@@ -12,7 +12,7 @@ export const GET: APIRoute = async () => {
     '',
     `> ${SITE.description}`,
     '',
-    `${SITE.name} הוא עסק לייעוץ אשראי בישראל. אזור שירות: ${SITE.area} (${SITE.serviceMode}). טלפון: ${SITE.phone}. שעות: ${SITE.hours}.${SITE.emailActive ? ` מייל: ${SITE.email}.` : ''}`,
+    `${SITE.name} הוא עסק לייעוץ אשראי בישראל. אזור שירות: ${SITE.area} (${SITE.serviceMode}). שעות: ${SITE.hours}.${SITE.emailActive ? ` מייל: ${SITE.email}.` : ''}`,
     `היועץ: ${SITE.owner.name}, ${SITE.owner.title}.`,
     '',
     '## שירותים',
