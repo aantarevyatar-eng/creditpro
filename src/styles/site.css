@@ -326,8 +326,6 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-co
 .disclaimer { margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .85rem; color: #93a5bb; text-align: center; }
 
 /* ---------- floating helpers ---------- */
-.wa-float { position: fixed; bottom: 24px; left: 24px; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 10px 26px rgba(0, 0, 0, .18); z-index: 40; }
-.wa-float:hover { color: #fff; transform: scale(1.05); }
 .to-top { position: fixed; bottom: 24px; right: 24px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--brand); font-size: 1.2rem; cursor: pointer; box-shadow: var(--shadow-sm); opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .2s, transform .2s; z-index: 40; }
 .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
 .mobile-bar { display: none; }
@@ -370,12 +368,10 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-co
   .cta-strip-actions { justify-content: center; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; text-align: center; }
   .site-footer .logo { justify-content: center; }
-  .wa-float { display: none; }
   .to-top { bottom: 86px; right: 14px; width: 44px; height: 44px; }
-  .mobile-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; inset: auto 0 0 0; padding: 10px 14px; background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(21, 36, 58, .08); z-index: 45; }
+  .mobile-bar { display: grid; grid-template-columns: 1fr; gap: 10px; position: fixed; inset: auto 0 0 0; padding: 10px 14px; background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(21, 36, 58, .08); z-index: 45; }
   .mobile-bar a { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 12px; font-weight: 700; text-decoration: none; }
   .mb-call { background: var(--accent); color: #fff; }
-  .mb-wa { background: #25d366; color: #fff; }
 }
 @media (max-width: 420px) {
   .trust-row { grid-template-columns: 1fr; }

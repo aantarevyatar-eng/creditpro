@@ -6,7 +6,7 @@ import { breadcrumbSchema } from '../lib/schema';
 ---
 <Base
   title="צור קשר"
-  description={`צרו קשר עם ${SITE.name}: וואטסאפ או טופס. שיחת היכרות ללא עלות.`}
+  description={`צרו קשר עם ${SITE.name}: טופס או מייל. שיחת היכרות ללא עלות.`}
   schema={[breadcrumbSchema([{ name: 'בית', path: '/' }, { name: 'צור קשר', path: '/contact/' }])]}
 >
   <header class="page-head">
@@ -20,7 +20,6 @@ import { breadcrumbSchema } from '../lib/schema';
     <div class="container hero-grid" style="align-items:start">
       <div class="prose">
         <h2>דרכי התקשרות</h2>
-        <p>וואטסאפ: <a href={`https://wa.me/${SITE.phoneIntl}`} target="_blank" rel="noopener">שלחו הודעה</a></p>
         {SITE.emailActive && <p>מייל: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>}
         <p>שעות פעילות: {SITE.hours}</p>
         <p>אזור שירות: {SITE.area}, {SITE.serviceMode}</p>

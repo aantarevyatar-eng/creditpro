@@ -6,7 +6,7 @@ const { heading = 'בדיקת מצב ראשונית, ללא עלות', inline = 
 const uid = 'lf' + Math.random().toString(36).slice(2, 7);
 ---
 {inline ? (
-<form class="lead-form quick-form" data-wa={SITE.phoneIntl} aria-label="השאירו פרטים ונחזור אליכם">
+<form class="lead-form quick-form" aria-label="השאירו פרטים ונחזור אליכם">
   <div class="quick-row">
     <span class="quick-label" aria-hidden="true"><Icon name="phone" size={20} /> <b>השאירו פרטים:</b></span>
     <label class="visually-hidden" for={`${uid}-name`}>שם</label>
@@ -24,7 +24,7 @@ const uid = 'lf' + Math.random().toString(36).slice(2, 7);
   <p class="form-status" role="status" aria-live="polite"></p>
 </form>
 ) : (
-<form class="form-card lead-form" data-wa={SITE.phoneIntl}>
+<form class="form-card lead-form">
   <h2>{heading}</h2>
   <div class="field">
     <label for={`${uid}-name`}>שם מלא</label>
@@ -56,7 +56,7 @@ const uid = 'lf' + Math.random().toString(36).slice(2, 7);
 )}
 
 <script>
-  // שולח את הפנייה ל/api/lead (שמעביר לCRM). אם זה נכשל, פותח וואטסאפ עם הפרטים, כדי שאף פנייה לא תלך לאיבוד.
+  // שולח את הפנייה ל/api/lead (שמעביר לCRM). אם זה נכשל, מציג הודעה לנסות שוב.
   const params = new URLSearchParams(location.search);
   document.querySelectorAll<HTMLFormElement>('.lead-form').forEach((form) => {
     form.addEventListener('submit', async (e) => {
@@ -95,9 +95,7 @@ const uid = 'lf' + Math.random().toString(36).slice(2, 7);
         form.reset();
         status.textContent = 'תודה! קיבלנו את הפרטים ונחזור אליכם בהקדם.';
       } catch {
-        status.textContent = 'פותח וואטסאפ להשלמת הפנייה...';
-        const msg = `שלום, אשמח לבדיקת מצב.\nשם: ${lead.name}\nטלפון: ${lead.phone}\nנושא: ${lead.topic}`;
-        window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        status.textContent = 'לא הצלחנו לשלוח כרגע. נסו שוב בעוד רגע או כתבו לנו לinfo@creditpremium.co.il.';
       } finally {
         btn.disabled = false;
       }

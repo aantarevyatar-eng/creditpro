@@ -1,6 +1,5 @@
 ---
 // פס קריאה לפעולה באמצע עמוד
-import { SITE } from '../consts';
 import Icon from './Icon.astro';
 interface Props { heading: string; text?: string }
 const { heading, text } = Astro.props;
@@ -13,7 +12,6 @@ const { heading, text } = Astro.props;
     </div>
     <div class="cta-strip-actions">
       <a class="btn" href="/#lead">השאירו פרטים</a>
-      <a class="btn btn-ghost" href={`https://wa.me/${SITE.phoneIntl}`} target="_blank" rel="noopener">וואטסאפ</a>
     </div>
   </div>
 </aside>
