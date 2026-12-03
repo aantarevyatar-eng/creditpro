@@ -1,0 +1,32 @@
+---
+// מקטע הסיום: מה קורה אחרי שמשאירים פרטים + טופס הפנייה המלא.
+import { SITE } from '../consts';
+import Icon from './Icon.astro';
+import LeadForm from './LeadForm.astro';
+interface Props { heading?: string; text?: string; formHeading?: string; id?: string }
+const {
+  heading = 'הצעד הראשון הוא שיחה',
+  text = 'ספרו לנו מה המצב, נחזור אליכם עם כיוון ברור.',
+  formHeading = 'בדיקה ראשונית ללא עלות',
+  id = 'contact',
+} = Astro.props;
+---
+<section class="final-cta on-dark" id={id}>
+  <div class="container final-cta-inner">
+    <div>
+      <p class="eyebrow">מתחילים כאן</p>
+      <h2>{heading}</h2>
+      <p class="lead">{text}</p>
+      <ol class="next-steps">
+        <li>משאירים פרטים, וחוזרים אליכם בהקדם בשעות הפעילות</li>
+        <li>שיחת היכרות ללא עלות וללא התחייבות</li>
+        <li>אומרים בכנות אם ואיך אפשר לעזור</li>
+      </ol>
+      <ul class="contact-lines">
+        {SITE.emailActive && <li><Icon name="mail" size={18} /> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+        <li><Icon name="clock" size={18} /> {SITE.hours}</li>
+      </ul>
+    </div>
+    <LeadForm heading={formHeading} />
+  </div>
+</section>
