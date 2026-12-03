@@ -1,6 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import LeadForm from '../../components/LeadForm.astro';
+import Icon from '../../components/Icon.astro';
+import ReportExample from '../../components/ReportExample.astro';
+import ExampleCard from '../../components/ExampleCard.astro';
+import FinalCta from '../../components/FinalCta.astro';
 import Faq from '../../components/Faq.astro';
 import { SITE } from '../../consts';
 import { SERVICES, type Service } from '../../data/services';
@@ -14,6 +17,9 @@ export function getStaticPaths() {
 const { service } = Astro.props as { service: Service };
 const related = await getCollection('blog', ({ data }) => !data.draft && data.service === service.slug);
 
+const isBdi = service.slug === 'bdi';
+const isConsulting = service.slug === 'financial-consulting';
+const details = service.details ?? [];
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -36,41 +42,110 @@ const serviceSchema = {
     ]),
   ]}
 >
-  <header class="page-head">
+  <section class="svc-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="פירורי לחם"><a href="/">בית</a> / <a href="/services/">שירותים</a> / {service.title}</nav>
-      <h1>{service.title}</h1>
-      <p>{service.short}</p>
-    </div>
-  </header>
-
-  <section class="section">
-    <div class="container hero-grid" style="align-items:start">
-      <div class="prose">
-        <p>{service.intro}</p>
-        {service.slug === 'financial-consulting' && (
-          <p class="tldr">רוצים לראות מספרים? <a href="/tools/loan-consolidation-calculator/">נסו את מחשבון איחוד ההלוואות</a>, תוך דקה תדעו אם זה משתלם לכם.</p>
-        )}
-        {service.details?.map((d) => (
-          <>
-            <h2>{d.h}</h2>
-            <p>{d.p}</p>
-          </>
-        ))}
-        <h2>למי זה מתאים?</h2>
-        <ul>{service.forWho.map((x) => <li>{x}</li>)}</ul>
-        <h2>איך זה עובד אצלנו</h2>
-        <ol>{service.steps.map((x) => <li>{x}</li>)}</ol>
-        <h2>שאלות נפוצות על {service.title}</h2>
-        <Faq items={service.faq} />
-        {related.length > 0 && (
-          <>
-            <h2>מדריכים בנושא</h2>
-            <ul>{related.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}</ul>
-          </>
-        )}
+      <div class="svc-hero-main">
+        <div>
+          <span class="chip chip-gold">{service.ref}</span>
+          <h1>{service.title}</h1>
+          <p class="lead">{service.intro}</p>
+          <div class="svc-actions">
+            <a class="btn" href="#contact">לבדיקה ללא עלות <Icon name="arrow" size={20} /></a>
+            <a class="btn btn-ghost" href="#process">איך זה עובד</a>
+          </div>
+        </div>
+        <aside class="who-card" aria-labelledby="who-title">
+          <h2 id="who-title">למי זה מתאים?</h2>
+          <ul>{service.forWho.map((x) => <li><Icon name="tick" size={18} stroke={2.5} /> <span>{x}</span></li>)}</ul>
+        </aside>
       </div>
-      <div style="position:sticky;top:100px"><LeadForm heading="רוצים שנבדוק את המקרה שלכם?" /></div>
     </div>
   </section>
+
+  {details.length > 0 && (
+    <section class="section-tight section-soft">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">חשוב לדעת</p>
+          <h2>{isBdi ? 'מה אפשר לתקן, ומה לא' : 'מה כדאי לדעת לפני שמתחילים'}</h2>
+        </div>
+        <div class={`detail-grid n${details.length}`}>
+          {details.map((d) => (
+            <div class:list={['detail', { caution: d.caution }]}>
+              <span class="h-mark"><Icon name={d.caution ? 'alert' : 'tick'} size={20} stroke={d.caution ? 2 : 2.5} /></span>
+              <h3>{d.h}</h3>
+              <p>{d.p}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" id="process">
+    <div class="container">
+      {isBdi || isConsulting ? (
+        <div class="svc-process">
+          <div>
+            <p class="eyebrow">התהליך</p>
+            <h2>איך זה עובד אצלנו</h2>
+            <ol class="num-list">{service.steps.map((x) => <li>{x}</li>)}</ol>
+          </div>
+          {isBdi ? (
+            <ReportExample tally={false} />
+          ) : (
+            <div>
+              <ExampleCard />
+              <p class="meta" style="margin:20px 0 0">רוצים לראות מספרים? <a href="/tools/loan-consolidation-calculator/">נסו את מחשבון איחוד ההלוואות</a>, תוך דקה תדעו אם זה משתלם לכם.</p>
+            </div>
+          )}
+        </div>
+      ) : (
+        <>
+          <div class="section-head">
+            <p class="eyebrow">התהליך</p>
+            <h2>איך זה עובד אצלנו</h2>
+          </div>
+          <ol class="process-steps">{service.steps.map((x) => <li class="pstep"><p class="pstep-strong">{x}</p></li>)}</ol>
+        </>
+      )}
+    </div>
+  </section>
+
+  <section class="section-tight section-surface">
+    <div class="container faq-layout">
+      <div class="faq-side">
+        <p class="eyebrow">שאלות על השירות</p>
+        <h2>שאלות נפוצות<span class="visually-hidden"> על {service.title}</span></h2>
+      </div>
+      <Faq items={service.faq} />
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section-tight section-soft">
+      <div class="container">
+        <div class="section-head split">
+          <div>
+            <p class="eyebrow">להעמיק</p>
+            <h2>מדריכים בנושא</h2>
+          </div>
+          <a class="link-arrow side" href="/blog/">לכל המדריכים <Icon name="arrow" size={18} /></a>
+        </div>
+        <div class="grid grid-3">
+          {related.slice(0, 3).map((p) => (
+            <a class="card" href={`/blog/${p.id}/`}>
+              <span class="chip chip-gold">מדריך</span>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.description}</p>
+              <span class="more">לקריאה <Icon name="arrow" size={18} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <FinalCta heading="רוצים שנבדוק את המקרה שלכם?" />
 </Base>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import LeadForm from '../../components/LeadForm.astro';
+import Icon from '../../components/Icon.astro';
+import FinalCta from '../../components/FinalCta.astro';
 import Faq from '../../components/Faq.astro';
 import { SITE } from '../../consts';
 import { faqSchema, breadcrumbSchema } from '../../lib/schema';
@@ -35,78 +36,109 @@ const appSchema = {
       <p>הזינו את ההלוואות הקיימות ואת תנאי ההלוואה החדשה, וראו מה קורה להחזר החודשי ולעלות הכוללת.</p>
     </div>
   </header>
-
-  <section class="section">
+  <section class="section-tight">
     <div class="container calc">
       <form id="calc" class="card calc-form" novalidate>
         <h2>ההלוואות הקיימות</h2>
         <div class="calc-head" aria-hidden="true"><span>יתרה (₪)</span><span>ריבית שנתית (%)</span><span>חודשים שנותרו</span><span></span></div>
         <div id="loans"></div>
         <button type="button" id="add-loan" class="btn-link">+ הוספת הלוואה</button>
-
         <h2>ההלוואה החדשה</h2>
         <div class="calc-new">
           <label>ריבית שנתית (%)<input id="new-rate" type="number" inputmode="decimal" min="0" step="0.1" value="9" /></label>
           <label>תקופה (חודשים)<input id="new-months" type="number" inputmode="numeric" min="1" step="1" value="60" /></label>
         </div>
       </form>
-
-      <div class="card calc-result" aria-live="polite">
+      <div class="calc-result" aria-live="polite">
         <h2>התוצאה</h2>
-        <table>
-          <thead><tr><th></th><th>היום</th><th>אחרי איחוד</th></tr></thead>
-          <tbody>
-            <tr><th>החזר חודשי</th><td id="r-cur-m">0</td><td id="r-new-m">0</td></tr>
-            <tr><th>סך כל התשלומים</th><td id="r-cur-t">0</td><td id="r-new-t">0</td></tr>
-          </tbody>
-        </table>
+        <div class="res-block">
+          <span class="res-label">החזר חודשי</span>
+          <div class="res-values">
+            <div><small>אחרי איחוד</small><b id="r-new-m">0</b></div>
+            <div class="res-before"><small>היום</small><span id="r-cur-m">0</span></div>
+          </div>
+        </div>
+        <div class="res-block">
+          <span class="res-label">סך כל התשלומים</span>
+          <div class="res-values">
+            <div><small>אחרי איחוד</small><b id="r-new-t">0</b></div>
+            <div class="res-before"><small>היום</small><span id="r-cur-t">0</span></div>
+          </div>
+        </div>
         <p id="r-summary" class="calc-summary"></p>
-        <p class="meta">הערכה בלבד לפי לוח שפיצר, ללא עמלות והצמדה. אינה מהווה ייעוץ או הצעה לאשראי.</p>
-        <a class="btn" href="#calc-lead">רוצים בדיקה מדויקת?</a>
+        <a class="btn btn-gold" href="#calc-lead">רוצים בדיקה מדויקת?</a>
+        <p class="calc-meta">הערכה בלבד לפי לוח שפיצר, ללא עמלות והצמדה. אינה מהווה ייעוץ או הצעה לאשראי.</p>
       </div>
     </div>
   </section>
-
-  <section class="section section-soft">
-    <div class="narrow prose">
-      <h2>איך משתמשים בתוצאה?</h2>
-      <p>אם <strong>גם ההחזר החודשי וגם העלות הכוללת יורדים</strong>, איחוד כנראה משתלם, בתנאי שהעמלות לא מבטלות את החיסכון. אם <strong>רק ההחזר החודשי יורד</strong>, אתם קונים "אוויר לנשימה" במחיר של ריבית נוספת. זו יכולה להיות החלטה נכונה, אבל כדאי לקבל אותה במודע.</p>
-      <p>להסבר מלא: <a href="/blog/loan-consolidation-guide/">המדריך לאיחוד הלוואות</a>.</p>
-      <h2>שאלות נפוצות</h2>
+  <section class="section-tight section-soft">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">קוראים את התוצאה</p>
+        <h2>איך משתמשים בתוצאה?</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="badge badge-ok">כנראה משתלם</span>
+          <h3 style="margin-top:14px">גם ההחזר החודשי וגם העלות הכוללת יורדים</h3>
+          <p style="margin:0">איחוד כנראה משתלם, בתנאי שהעמלות לא מבטלות את החיסכון.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-check">לשקול במודע</span>
+          <h3 style="margin-top:14px">רק ההחזר החודשי יורד</h3>
+          <p style="margin:0">אתם קונים "אוויר לנשימה" במחיר של ריבית נוספת. זו יכולה להיות החלטה נכונה, אבל כדאי לקבל אותה במודע.</p>
+        </div>
+      </div>
+      <p style="margin:32px 0 0"><a class="link-arrow" href="/blog/loan-consolidation-guide/">להסבר מלא: המדריך לאיחוד הלוואות <Icon name="arrow" size={18} /></a></p>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container faq-layout">
+      <div class="faq-side">
+        <p class="eyebrow">על המחשבון</p>
+        <h2>שאלות נפוצות</h2>
+      </div>
       <Faq items={faq} />
     </div>
   </section>
-
-  <section class="section" id="calc-lead">
-    <div class="narrow"><LeadForm heading="שלחו פרטים, ונחשב איתכם במדויק" /></div>
-  </section>
+  <FinalCta id="calc-lead" formHeading="שלחו פרטים, ונחשב איתכם במדויק" />
 </Base>
 
 <style>
-  .calc { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
-  .calc h2 { font-size: 1.25rem; margin: 0 0 12px; }
-  .calc-form h2:not(:first-child) { margin-top: 28px; }
-  .calc-head, :global(.loan-row) { display: grid; grid-template-columns: 1.3fr 1fr 1fr 36px; gap: 8px; align-items: center; }
-  .calc-head { font-size: .85rem; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
-  :global(.loan-row) { margin-bottom: 8px; }
-  :global(.loan-row input), .calc-new input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
-  :global(.loan-row button) { border: 0; background: #fdecec; color: #c0392b; border-radius: 8px; height: 36px; cursor: pointer; font-size: 1.1rem; }
-  .btn-link { background: none; border: 0; color: var(--green-dark); font: inherit; font-weight: 700; cursor: pointer; padding: 6px 0; }
+  .calc { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .calc h2 { font-weight: 500; font-size: 1.875rem; line-height: 1.28; letter-spacing: 0; margin: 0 0 16px; }
+  .calc-form { padding: 36px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+  .calc-form h2:not(:first-child) { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .calc-head, :global(.loan-row) { display: grid; grid-template-columns: 1.3fr 1fr 1fr 44px; gap: 12px; align-items: center; }
+  .calc-head { font-size: .8125rem; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+  :global(.loan-row) { margin-bottom: 10px; }
+  :global(.loan-row input), .calc-new input { width: 100%; height: 52px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-surface); font: inherit; color: var(--text-strong); }
+  :global(.loan-row input:focus), .calc-new input:focus { outline: none; border-color: var(--navy-600); box-shadow: 0 0 0 1px var(--navy-600); }
+  :global(.loan-row button) { height: 52px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-muted); border-radius: var(--radius-sm); cursor: pointer; font-size: 1.25rem; line-height: 1; }
+  :global(.loan-row button:hover) { border-color: var(--red-600); color: var(--red-600); }
+  .btn-link { background: none; border: 0; color: var(--navy-600); font: inherit; font-weight: 600; font-size: .9375rem; cursor: pointer; padding: 6px 0; }
   .calc-new { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .calc-new label { font-weight: 700; font-size: .9rem; display: grid; gap: 4px; }
-  .calc-result { position: sticky; top: 90px; }
-  .calc-result table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
-  .calc-result th, .calc-result td { padding: 10px 6px; border-bottom: 1px solid var(--line); text-align: right; }
-  .calc-result td { font-weight: 800; color: var(--navy); font-size: 1.1rem; direction: ltr; text-align: right; }
-  .calc-summary { font-weight: 700; padding: 12px 14px; border-radius: 10px; background: var(--bg-soft); }
-  .calc-summary.good { background: #eaf7f1; color: var(--green-dark); }
-  .calc-summary.mixed { background: #fff6e0; color: #8a5a00; }
-  .calc-summary.bad { background: #fdecec; color: #a12d22; }
-  .calc-result .btn { width: 100%; text-align: center; }
-  @media (max-width: 860px) { .calc { grid-template-columns: 1fr; } .calc-result { position: static; } }
-  @media (max-width: 480px) { .calc-head { display: none; } :global(.loan-row) { grid-template-columns: 1fr 1fr; } :global(.loan-row input:first-child) { grid-column: 1 / -1; } }
+  .calc-new label { font-weight: 600; font-size: .9375rem; color: var(--text-strong); display: grid; gap: 8px; }
+  .calc-result { position: sticky; top: calc(var(--header-h) + 20px); display: grid; gap: 24px; padding: 36px; border-radius: var(--radius-lg); background: var(--navy-900); box-shadow: var(--shadow-lg); color: var(--navy-200); }
+  .calc-result h2 { color: #fff; margin: 0; }
+  .res-block { display: grid; gap: 12px; padding-top: 20px; border-top: 1px solid var(--navy-700); }
+  .res-label { color: #fff; font-weight: 600; font-size: .9375rem; }
+  .res-values { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .res-values small { display: block; font-size: .8125rem; color: var(--gold-300); }
+  .res-values b { display: block; font-family: var(--serif); font-size: clamp(2rem, 3.4vw, 3.5rem); line-height: 1; color: #fff; direction: ltr; text-align: right; }
+  .res-before { text-align: left; }
+  .res-before small { color: var(--navy-200); }
+  .res-before span { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.5rem; line-height: 1.2; direction: ltr; }
+  .calc-summary { margin: 0; padding: 18px 20px; border-radius: var(--radius); background: var(--navy-800); color: #fff; }
+  .calc-summary.good { background: rgba(42, 115, 84, .32); }
+  .calc-summary.mixed { background: rgba(205, 174, 115, .2); color: var(--gold-200); }
+  .calc-summary.bad { background: rgba(180, 67, 58, .3); }
+  .calc-result .btn { width: 100%; }
+  .calc-meta { margin: 0; font-size: .8125rem; }
+  @media (max-width: 900px) { .calc { grid-template-columns: minmax(0, 1fr); } .calc-result { position: static; } }
+  @media (max-width: 760px) { .calc-form, .calc-result { padding: 24px; } }
+  @media (max-width: 480px) { .calc-head { display: none; } :global(.loan-row) { grid-template-columns: 1fr 1fr 44px; } :global(.loan-row input:first-child) { grid-column: 1 / -1; } }
 </style>
-
 <script>
   const loansEl = document.getElementById('loans')!;
   const fmt = (n: number) => '₪' + Math.round(n).toLocaleString('he-IL');

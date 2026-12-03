@@ -7,7 +7,9 @@ import { SERVICES } from '../data/services';
 import { faqSchema } from '../lib/schema';
 import { getCollection } from 'astro:content';
 import Icon from '../components/Icon.astro';
-import CtaStrip from '../components/CtaStrip.astro';
+import ReportExample from '../components/ReportExample.astro';
+import ExampleCard from '../components/ExampleCard.astro';
+import FinalCta from '../components/FinalCta.astro';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf())
@@ -24,34 +26,67 @@ const faq = [
   { q: 'אתם מבטיחים תוצאה?', a: 'לא, ואף גורם רציני לא יבטיח. ההחלטות הן של הגורמים המוסמכים, הבנק, רשם ההוצאה לפועל או מקור הנתונים. מה שאנחנו כן עושים: מכינים את הבקשות בצורה מקצועית ומלווים עד הסוף.' },
   { q: 'האם הפרטים שלי נשמרים בסודיות?', a: 'בהחלט. המידע משמש רק לטיפול בפנייה שלכם ולא מועבר לאף גורם ללא הסכמתכם.' },
 ];
+
+// כל מצב מחובר לשירות שמטפל בו (טבלת "מה קורה אצלכם" מול "מה אנחנו עושים")
+const SITUATIONS = [
+  { pain: 'הבנק אמר "יש לך BDI שלילי" וסירב לתת הלוואה', slug: 'bdi' },
+  { pain: 'יש תיקים ישנים בהוצאה לפועל שאף אחד לא סגר', slug: 'execution-file-closure' },
+  { pain: 'ההחזרים החודשיים אוכלים את רוב המשכורת', slug: 'financial-consulting' },
+  { pain: 'עיקולים, הגבלות או חשבון מוגבל', slug: 'execution-debt-settlement' },
+].map((s) => ({ ...s, service: SERVICES.find((x) => x.slug === s.slug)! }));
+
+// מקטע הכנות: נשען על דף ההתחייבויות ועל השאלות הנפוצות
+const WE_DO = [
+  'מזמינים איתכם את דוח נתוני האשראי ומנתחים אותו שורה אחר שורה',
+  'מגישים בקשות תיקון לנתונים שגויים, כפולים או לא מעודכנים, בהתאם לחוק',
+  'מנהלים משא ומתן מול הזוכים ומגישים בקשות לרשם ההוצאה לפועל',
+  'נותנים הצעה כתובה וברורה לפני שמתחילים: מה כלול, כמה זה עולה ומתי משלמים',
+];
+const NOT_PROMISED = [
+  ['"מחיקת BDI"', 'נתון נכון ומעודכן אינו נמחק לפי בקשה. מתקנים רק מה ששגוי.'],
+  ['דירוג שיהפוך לירוק', 'התוצאה תלויה בנתונים עצמם ובתשובת הגורמים המוסמכים.'],
+  ['אישור הלוואה או משכנתא', 'ההחלטה היא של הבנק. אנחנו מכינים תיק מסודר.'],
+  ['שכל תיק ישן ייסגר', 'כל תיק נבחן לגופו, וההחלטה היא של רשם ההוצאה לפועל.'],
+];
+const STEPS = [
+  { t: 'שיחת היכרות', d: 'מבינים את המצב ואת המטרה, ללא עלות.', tag: 'ללא עלות' },
+  { t: 'מיפוי ואבחון', d: 'אוספים את כל הנתונים: הלוואות, חובות, הכנסות והוצאות.' },
+  { t: 'תוכנית פעולה', d: 'מציגים פתרון ברור עם מספרים, לפני שמתחילים.' },
+  { t: 'ביצוע וליווי', d: 'פועלים מול הבנקים והנושים ומלווים עד הסוף.' },
+];
+const VALUES = [
+  ['שקיפות', 'מציגים את המספרים המלאים לפני כל החלטה.'],
+  ['בלי הבטחות ריקות', 'אומרים בכנות מה אפשרי ומה לא.'],
+  ['יועץ אחד, קשר ישיר', 'מהשיחה הראשונה ועד הסוף, אתם מדברים איתי.'],
+  ['נוח לכם', `ב${SITE.area}: ${SITE.serviceMode}.`],
+];
+const QUOTE = 'אצלי מדברים ישירות עם היועץ, לא עם מוקד.';
+const bio = SITE.owner.bio.replace(QUOTE, '').trim();
+const firstName = SITE.owner.name.split(' ')[0];
 ---
 <Base title="דף הבית" schema={[faqSchema(faq)]}>
-  <section class="hero hero-x">
-    <div class="container hx-inner">
-      <div class="hx-copy">
-        <p class="eyebrow">ייעוץ אשראי ופתרונות חוב</p>
-        <h1 class="hx-title">סורבתם להלוואה, לכרטיס אשראי או למשכנתא?</h1>
-        <p class="hx-sub">לא יודעים מה הסיבה? הגעתם למקום הנכון.</p>
-        <p class="hx-lead">נבדוק איתכם את דוח האשראי, נסביר מה עומד מאחורי הסירוב, ונבנה תוכנית מסודרת: תיקון נתונים שגויים בBDI, ייעוץ פיננסי, סגירת תיקי הוצאה לפועל והסדרי חוב.</p>
-        <ul class="hx-points">
-          <li><Icon name="check" size={22} /> שיחת היכרות ראשונה ללא עלות</li>
-          <li><Icon name="check" size={22} /> ליווי אישי ישירות מול היועץ</li>
-          <li><Icon name="check" size={22} /> מחיר שקוף, בלי הבטחות שווא</li>
-        </ul>
-        <div class="hx-actions">
-          <a class="btn" href="#lead">לבדיקה ללא עלות</a>
-          <a class="btn hx-secondary" href="/tools/loan-consolidation-calculator/"><Icon name="calc" size={18} /> מחשבון הלוואות</a>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="chip chip-gold">ייעוץ אשראי ופתרונות חוב</span>
+        <h1 class="hero-title">סורבתם להלוואה, לכרטיס אשראי או למשכנתא?</h1>
+        <p class="hero-lead">נבדוק איתכם את דוח האשראי, נסביר מה עומד מאחורי הסירוב, ונבנה תוכנית מסודרת: תיקון נתונים שגויים בBDI, ייעוץ פיננסי, סגירת תיקי הוצאה לפועל והסדרי חוב.</p>
+        <div class="hero-form" id="lead">
+          <LeadForm inline />
         </div>
+        <ul class="hero-points">
+          <li><Icon name="tick" size={16} stroke={2.5} /> שיחת היכרות ראשונה ללא עלות</li>
+          <li><Icon name="tick" size={16} stroke={2.5} /> ליווי אישי ישירות מול היועץ</li>
+          <li><Icon name="tick" size={16} stroke={2.5} /> מחיר שקוף, בלי הבטחות שווא</li>
+        </ul>
       </div>
-      <div class="hx-form" id="lead">
-        <LeadForm heading="בדיקה ראשונית ללא עלות" />
-      </div>
+      <ReportExample />
     </div>
   </section>
 
   <section class="trust" aria-label="למה אנחנו">
     <div class="container trust-row">
-      <div class="trust-item"><Icon name="phone" size={20} /> שירות בטלפון ובזום, בכל הארץ</div>
+      <div class="trust-item"><Icon name="video" size={20} /> שירות בטלפון ובזום, בכל הארץ</div>
       <div class="trust-item"><Icon name="lock" size={20} /> דיסקרטיות מלאה</div>
       <div class="trust-item"><Icon name="shield" size={20} /> פעולה בדרך חוקית בלבד</div>
       <div class="trust-item"><Icon name="clock" size={20} /> {SITE.hours}</div>
@@ -68,41 +103,63 @@ const faq = [
 
   <section class="section">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">מכירים את זה?</p>
-        <h2>כשהמצב הכלכלי מתחיל להכביד</h2>
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow">מכירים את זה?</p>
+          <h2>כשהמצב הכלכלי מתחיל להכביד</h2>
+        </div>
+        <p>ארבעה מצבים נפוצים, ומה אפשר לעשות עם כל אחד מהם.</p>
       </div>
-      <div class="grid grid-2">
-        <p class="pain card">הבנק אמר "יש לך BDI שלילי" וסירב לתת הלוואה</p>
-        <p class="pain card">יש תיקים ישנים בהוצאה לפועל שאף אחד לא סגר</p>
-        <p class="pain card">ההחזרים החודשיים אוכלים את רוב המשכורת</p>
-        <p class="pain card">עיקולים, הגבלות או חשבון מוגבל</p>
-      </div>
+      <div class="situation-cols" aria-hidden="true"><span>מה קורה אצלכם</span><span>מה אנחנו עושים</span></div>
+      {SITUATIONS.map(({ pain, service: s }) => (
+        <a class="situation-row" href={`/services/${s.slug}/`}>
+          <span class="situation-icon"><Icon name={s.icon} size={26} stroke={1.75} /></span>
+          <p class="situation-quote h-serif">{pain}</p>
+          <div class="situation-service">
+            <span class="situation-label">מה אנחנו עושים</span>
+            <h3>{s.title}</h3>
+            <p>{s.short}</p>
+            <span class="chip">{s.ref}</span>
+          </div>
+          <span class="link-arrow">לפרטים <Icon name="arrow" size={18} /></span>
+        </a>
+      ))}
     </div>
   </section>
 
-  <section class="section section-soft">
+  <section class="section section-dark on-dark">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">השירותים שלנו</p>
-        <h2>איך אנחנו יכולים לעזור</h2>
+        <p class="eyebrow">בלי הבטחות שווא</p>
+        <h2>מה אנחנו עושים, ומה אף אחד לא יכול להבטיח</h2>
+        <p>בתחום שיש בו לא מעט הבטחות גדולות, אלה הדברים שאנחנו מתחייבים אליהם, בכתב.</p>
       </div>
-      <div class="services-panel">
-        <div class="grid grid-services">
-          {SERVICES.map((s) => (
-            <a class="card" href={`/services/${s.slug}/`}>
-              <div class="card-icon"><Icon name={s.icon} size={28} /></div>
-              <h3>{s.title}</h3>
-              <p>{s.short}</p>
-              <span class="more">לפרטים ←</span>
-            </a>
-          ))}
+      <div class="honesty-grid">
+        <div class="h-card solid">
+          <div class="h-card-head"><span class="h-mark yes"><Icon name="tick" size={20} stroke={2.5} /></span><h3 class="h-serif">מה אנחנו עושים</h3></div>
+          <ul class="h-list">
+            {WE_DO.map((x) => <li><Icon name="tick" size={18} stroke={2.5} /> <span>{x}</span></li>)}
+          </ul>
+        </div>
+        <div class="h-card outline">
+          <div class="h-card-head"><span class="h-mark no"><Icon name="x" size={20} stroke={2.5} /></span><h3 class="h-serif">מה אף גורם רציני לא יבטיח</h3></div>
+          <ul class="h-list no">
+            {NOT_PROMISED.map(([a, b]) => <li><Icon name="x" size={18} stroke={2.5} /> <span><b>{a}</b><small>{b}</small></span></li>)}
+          </ul>
         </div>
       </div>
+      {SITE.freeReportNote ? (
+        <div class="honesty-note">
+          <p><Icon name="file" size={22} stroke={1.75} /> את הדוח אפשר להזמין לבד, ללא עלות, ממערכת נתוני האשראי של בנק ישראל. אנחנו עוזרים לקרוא אותו ולפעול לפיו.</p>
+          <a class="link-arrow" href="/commitments/">ההתחייבויות שלנו <Icon name="arrow" size={18} /></a>
+        </div>
+      ) : (
+        <div class="honesty-note only-link">
+          <a class="link-arrow" href="/commitments/">קראו את ההתחייבויות שלנו <Icon name="arrow" size={18} /></a>
+        </div>
+      )}
     </div>
   </section>
-
-  <CtaStrip heading="נדחיתם בבנק? רוצים להבין מה כתוב בדוח האשראי שלכם?" text="נבדוק איתכם את הדוח ונסביר מה משפיע על הדירוג ומה אפשר לשפר." />
 
   <section class="section">
     <div class="container">
@@ -110,46 +167,64 @@ const faq = [
         <p class="eyebrow">התהליך</p>
         <h2>ארבעה שלבים פשוטים</h2>
       </div>
-      <div class="grid grid-4 steps">
-        <div class="card step"><h3>שיחת היכרות</h3><p>מבינים את המצב ואת המטרה, ללא עלות.</p></div>
-        <div class="card step"><h3>מיפוי ואבחון</h3><p>אוספים את כל הנתונים: הלוואות, חובות, הכנסות והוצאות.</p></div>
-        <div class="card step"><h3>תוכנית פעולה</h3><p>מציגים פתרון ברור עם מספרים, לפני שמתחילים.</p></div>
-        <div class="card step"><h3>ביצוע וליווי</h3><p>פועלים מול הבנקים והנושים ומלווים עד הסוף.</p></div>
+      <ol class="process-steps">
+        {STEPS.map((s) => (
+          <li class="pstep">
+            <h3>{s.t} {s.tag && <span class="chip chip-gold">{s.tag}</span>}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="pricing-strip">
+        <h3>איך התמחור עובד<small>בלי הפתעות בדרך</small></h3>
+        <ul class="tick-list">
+          <li><Icon name="tick" size={18} stroke={2.5} /> שיחת היכרות ללא עלות וללא התחייבות</li>
+          <li><Icon name="tick" size={18} stroke={2.5} /> הצעה כתובה לפני שמתחילים: מה כלול, כמה זה עולה ומתי משלמים</li>
+        </ul>
       </div>
-      <p style="text-align:center;margin-top:28px">
-        בלי הבטחות שווא, עם מחיר שקוף מראש, <a href="/commitments/">קראו את ההתחייבויות שלנו</a>.
-      </p>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container numbers">
+      <div>
+        <p class="eyebrow">מחשבון איחוד הלוואות</p>
+        <h2>כמה תחסכו מאיחוד הלוואות?</h2>
+        <p>שלוש הלוואות, שלושה החזרים, שלוש ריביות, או החזר אחד ברור. במחשבון שלנו מזינים את ההלוואות ורואים תוך דקה את ההחזר החודשי <strong>וגם</strong> את העלות הכוללת, לפני ואחרי.</p>
+        <a class="btn" href="/tools/loan-consolidation-calculator/">לנסות את המחשבון <Icon name="arrow" size={20} /></a>
+        <p class="numbers-note">הדוגמה להמחשה בלבד: 3 הלוואות בסך 60,000 ₪, איחוד בריבית 9% ל36 חודשים, לוח שפיצר, ללא עמלות.</p>
+      </div>
+      <ExampleCard />
     </div>
   </section>
 
   <section class="section">
-    <div class="container numbers">
-      <div>
-        <p class="eyebrow">במספרים</p>
-        <h2>כמה תחסכו מאיחוד הלוואות?</h2>
-        <p>שלוש הלוואות, שלושה החזרים, שלוש ריביות, או החזר אחד ברור. במחשבון שלנו מזינים את ההלוואות ורואים תוך דקה את ההחזר החודשי <strong>וגם</strong> את העלות הכוללת, לפני ואחרי.</p>
-        <a class="btn" href="/tools/loan-consolidation-calculator/">לנסות את המחשבון</a>
-        <p class="numbers-note">הדוגמה בכרטיסים להמחשה בלבד: 3 הלוואות בסך 60,000 ₪, איחוד בריבית 9% ל36 חודשים, לוח שפיצר, ללא עמלות.</p>
+    <div class="container about-home">
+      <div class="portrait">
+        {SITE.ownerPhoto ? (
+          <img src={SITE.ownerPhoto} alt={SITE.owner.name} width="440" height="524" loading="lazy" decoding="async" />
+        ) : (
+          <div class="portrait-brand" aria-hidden="true">
+            <img src="/logo-cp-gold.png" alt="" width="96" height="103" loading="lazy" decoding="async" />
+            <span>CREDIT PREMIUM</span>
+          </div>
+        )}
       </div>
-      <div class="numbers-visual" aria-label="דוגמה: החזר חודשי לפני ואחרי איחוד">
-        <span class="ui-badge">דוגמה</span>
-        <div class="ui-card before">
-          <h3>היום, 3 הלוואות</h3>
-          <div class="ui-row"><small>החזר חודשי</small><b>₪2,465</b></div>
-          <div class="ui-bar"><i></i></div>
+      <div>
+        <p class="eyebrow">נעים להכיר</p>
+        <h2 class="about-quote">{QUOTE}</h2>
+        <p class="about-name"><b>{SITE.owner.name}</b>{SITE.owner.title}</p>
+        <p class="about-bio">{bio}</p>
+        <div class="values">
+          {VALUES.map(([t, d]) => <div><b>{t}</b><span>{d}</span></div>)}
         </div>
-        <div class="ui-card after">
-          <h3>אחרי איחוד</h3>
-          <div class="ui-row"><small>החזר חודשי</small><b>₪1,908</b></div>
-          <div class="ui-bar"><i></i></div>
-          <div class="ui-row" style="margin-top:10px"><small>חיסכון כולל משוער</small><b style="font-size:1.2rem;color:var(--green-dark)">₪2,400</b></div>
-        </div>
+        <a class="link-arrow" href="/about/">להכיר את {firstName} <Icon name="arrow" size={18} /></a>
       </div>
     </div>
   </section>
 
   {TESTIMONIALS.length > 0 && (
-    <section class="section section-soft">
+    <section class="section section-surface">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">לקוחות מספרים</p>
@@ -163,18 +238,22 @@ const faq = [
   )}
 
   {posts.length > 0 && (
-    <section class="section">
+    <section class="section section-soft">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">מדריכים</p>
-          <h2>ידע שעוזר לקבל החלטות טובות יותר</h2>
+        <div class="section-head split">
+          <div>
+            <p class="eyebrow">מדריכים</p>
+            <h2>ידע שעוזר לקבל החלטות טובות יותר</h2>
+          </div>
+          <a class="link-arrow side" href="/blog/">לכל המדריכים <Icon name="arrow" size={18} /></a>
         </div>
         <div class="grid grid-3">
           {posts.map((p) => (
             <a class="card" href={`/blog/${p.id}/`}>
+              <span class="chip chip-gold">מדריך</span>
               <h3>{p.data.title}</h3>
               <p>{p.data.description}</p>
-              <span class="more">לקריאה ←</span>
+              <span class="more">לקריאה <Icon name="arrow" size={18} /></span>
             </a>
           ))}
         </div>
@@ -182,18 +261,17 @@ const faq = [
     </section>
   )}
 
-  <section class="section section-soft">
-    <div class="narrow">
-      <div class="section-head"><h2>שאלות נפוצות</h2></div>
+  <section class="section">
+    <div class="container faq-layout">
+      <div class="faq-side">
+        <p class="eyebrow">לפני שמתחילים</p>
+        <h2>שאלות נפוצות</h2>
+        <p>לא מצאתם תשובה? ספרו לנו מה המצב ונחזור אליכם.</p>
+        <a class="link-arrow" href="/contact/">דברו איתנו <Icon name="arrow" size={18} /></a>
+      </div>
       <Faq items={faq} />
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="container">
-      <h2>הצעד הראשון הוא שיחה</h2>
-      <p>ספרו לנו מה המצב, נחזור אליכם עם כיוון ברור.</p>
-      <a class="btn" href="/contact/">דברו איתנו</a>
-    </div>
-  </section>
+  <FinalCta />
 </Base>

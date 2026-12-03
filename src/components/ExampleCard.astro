@@ -1,0 +1,21 @@
+---
+// כרטיס דוגמה: החזר חודשי לפני ואחרי איחוד הלוואות.
+// אותם מספרים שהופיעו בדוגמה בדף הבית: 3 הלוואות בסך 60,000 ₪, איחוד ב9% ל36 חודשים (חיסכון משוער).
+const before = 2465;
+const after = 1908;
+const saving = 2400;
+const pct = Math.round((after / before) * 100);
+const fmt = (n: number) => '₪' + n.toLocaleString('en-US');
+---
+<div class="example-card" aria-label="דוגמה: החזר חודשי לפני ואחרי איחוד">
+  <div class="example-head"><span>החזר חודשי, לפני ואחרי</span><span class="chip chip-outline">דוגמה</span></div>
+  <div class="ex-bar">
+    <div class="ex-labels"><span>היום, 3 הלוואות</span><b class="ex-num">{fmt(before)}</b></div>
+    <div class="ex-track"><i style="width:100%"></i></div>
+  </div>
+  <div class="ex-bar after">
+    <div class="ex-labels"><span>אחרי איחוד</span><b class="ex-num">{fmt(after)}</b></div>
+    <div class="ex-track"><i style={`width:${pct}%`}></i></div>
+  </div>
+  <div class="ex-total"><span>חיסכון כולל משוער</span><b class="ex-num">{fmt(saving)}</b></div>
+</div>

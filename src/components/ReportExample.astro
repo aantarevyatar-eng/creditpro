@@ -1,0 +1,44 @@
+---
+// "הדוח המוער": דוגמה להמחשה של דוח נתוני אשראי עם הערות היועץ.
+// שלוש ההערות הן שלושת סוגי הנתונים שאפשר לבקש לתקן: לא מעודכן, כפול, ותיק ישן (תקנה 126ד).
+// זו דוגמה בלבד, לא דוח אמיתי, והיא מסומנת כך גם בעיצוב וגם לקוראי מסך.
+import Icon from './Icon.astro';
+interface Props { tally?: boolean }
+const { tally = true } = Astro.props;
+
+const ROWS: { src: string; kind: string; state: string; ok: boolean; note?: string }[] = [
+  { src: 'בנק', kind: 'הלוואה', state: 'משולמת כסדרה', ok: true },
+  { src: 'חברת אשראי', kind: 'מסגרת', state: 'נפרע ב-2022, מוצג כפתוח', ok: false, note: 'לא עודכן אחרי הפירעון. מבקשים תיקון.' },
+  { src: 'ספק תקשורת', kind: 'חוב', state: 'אותו חוב מופיע פעמיים', ok: false, note: 'נתון כפול. מבקשים תיקון.' },
+  { src: 'הוצאה לפועל', kind: 'תיק', state: 'ללא הליך מעל שנתיים', ok: false, note: 'בוחנים סגירה לפי תקנה 126(ד).' },
+];
+const flagged = ROWS.filter((r) => !r.ok).length;
+---
+<figure class="report-visual">
+  <div class="report-back" aria-hidden="true"></div>
+  <div class="report">
+    <div class="report-head">
+      <span class="report-title"><Icon name="file" size={20} /> דוח נתוני אשראי</span>
+      <span class="chip chip-outline">דוגמה להמחשה</span>
+    </div>
+    <div class="report-cols" aria-hidden="true"><span>מקור המידע</span><span>מה כתוב בדוח</span><span>סטטוס</span></div>
+    {ROWS.map((r) => (
+      <div class:list={['report-row', { flag: !r.ok }]}>
+        <div class="report-cells">
+          <span class="report-src"><b>{r.src}</b><small>{r.kind}</small></span>
+          <span class="report-state">{r.state}</span>
+          <span class:list={['badge', r.ok ? 'badge-ok' : 'badge-check']}>{r.ok ? 'תקין' : 'לבדיקה'}</span>
+        </div>
+        {r.note && <p class="report-note"><Icon name="pencil" size={14} /> {r.note}</p>}
+      </div>
+    ))}
+    <p class="report-foot">נתון נכון ומעודכן לא נמחק. נתון שגוי, כפול או לא מעודכן, מבקשים לתקן.</p>
+  </div>
+  {tally && (
+    <div class="report-tally" aria-hidden="true">
+      <b>{flagged}</b>
+      <span>שורות לבדיקה<small>מתוך {ROWS.length} בדוגמה הזו</small></span>
+    </div>
+  )}
+  <figcaption class="visually-hidden">דוגמה להמחשה בלבד, לא דוח אמיתי: כך נראית בדיקה של דוח נתוני אשראי, שורה אחר שורה.</figcaption>
+</figure>

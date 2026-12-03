@@ -59,7 +59,7 @@ const path = Astro.url.pathname;
     <meta property="og:site_name" content={SITE.name} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Cinzel:wght@500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;600;700&family=Cinzel:wght@500&display=swap" rel="stylesheet" />
     {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>
@@ -168,25 +168,33 @@ const path = Astro.url.pathname;
         <div>
           <div class="logo"><Logo variant="light" /><span class="logo-en">Credit Premium</span></div>
           <p>{SITE.tagline}</p>
-          <p>{SITE.emailActive && <>מייל: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /></>}{SITE.hours}<br />שירות ב{SITE.area}, {SITE.serviceMode}</p>
+          <ul class="contact-lines">
+            {SITE.emailActive && <li><Icon name="mail" size={18} /> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+            <li><Icon name="clock" size={18} /> {SITE.hours}</li>
+            <li><Icon name="video" size={18} /> {SITE.area}: {SITE.serviceMode}</li>
+          </ul>
         </div>
         <div>
           <h2 class="footer-h">ניווט</h2>
-          <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+          <ul class="footer-links">{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <h2 class="footer-h">שירותים</h2>
+          <ul class="footer-links">{SERVICES.map((s) => <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>)}</ul>
         </div>
         <div>
           <h2 class="footer-h">מידע</h2>
-          <ul>
-            {SOCIAL.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
+          <ul class="footer-links">
             <li><a href="/commitments/">ההתחייבויות שלנו</a></li>
             <li><a href="/privacy/">מדיניות פרטיות</a></li>
             <li><a href="/accessibility/">הצהרת נגישות</a></li>
+            {SOCIAL.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
           </ul>
         </div>
       </div>
       <div class="container disclaimer">
-        המידע באתר הוא מידע כללי ואינו מהווה ייעוץ פיננסי או משפטי מחייב, ואינו מהווה ייעוץ השקעות. כל מקרה נבחן לגופו. אין באמור התחייבות לקבלת אשראי.
-        <br />© {new Date().getFullYear()} {SITE.name}
+        <p>המידע באתר הוא מידע כללי ואינו מהווה ייעוץ פיננסי או משפטי מחייב, ואינו מהווה ייעוץ השקעות. כל מקרה נבחן לגופו. אין באמור התחייבות לקבלת אשראי.</p>
+        <span>© {new Date().getFullYear()} {SITE.name}</span>
       </div>
     </footer>
 

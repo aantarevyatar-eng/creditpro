@@ -1,19 +1,18 @@
 ---
 import { SITE } from '../consts';
 import Icon from './Icon.astro';
-interface Props { heading?: string; inline?: boolean }
-const { heading = 'בדיקת מצב ראשונית, ללא עלות', inline = false } = Astro.props;
+interface Props { heading?: string; inline?: boolean; cta?: string }
+const { heading = 'בדיקת מצב ראשונית, ללא עלות', inline = false, cta = 'לבדיקה ללא עלות' } = Astro.props;
 const uid = 'lf' + Math.random().toString(36).slice(2, 7);
 ---
 {inline ? (
 <form class="lead-form quick-form" aria-label="השאירו פרטים ונחזור אליכם">
   <div class="quick-row">
-    <span class="quick-label" aria-hidden="true"><Icon name="phone" size={20} /> <b>השאירו פרטים:</b></span>
     <label class="visually-hidden" for={`${uid}-name`}>שם</label>
-    <input id={`${uid}-name`} name="name" required autocomplete="name" placeholder="שם" />
+    <input id={`${uid}-name`} name="name" required autocomplete="name" placeholder="שם מלא" />
     <label class="visually-hidden" for={`${uid}-phone`}>טלפון</label>
-    <input id={`${uid}-phone`} name="phone" type="tel" required autocomplete="tel" placeholder="טלפון" />
-    <button class="btn btn-glow" type="submit">חזרו אליי</button>
+    <input id={`${uid}-phone`} name="phone" type="tel" required autocomplete="tel" placeholder="טלפון" dir="rtl" />
+    <button class="btn" type="submit">{cta} <Icon name="arrow" size={20} /></button>
   </div>
   <input type="hidden" name="topic" value="משהו אחר" />
   <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="visually-hidden" />
@@ -26,6 +25,7 @@ const uid = 'lf' + Math.random().toString(36).slice(2, 7);
 ) : (
 <form class="form-card lead-form">
   <h2>{heading}</h2>
+  <p class="form-sub">ספרו לנו מה המצב, נחזור אליכם עם כיוון ברור.</p>
   <div class="field">
     <label for={`${uid}-name`}>שם מלא</label>
     <input id={`${uid}-name`} name="name" required autocomplete="name" />
@@ -52,6 +52,7 @@ const uid = 'lf' + Math.random().toString(36).slice(2, 7);
   </label>
   <button class="btn" type="submit">שלחו ונחזור אליכם</button>
   <p class="form-status" role="status" aria-live="polite"></p>
+  <p class="form-note"><Icon name="lock" size={16} /> המידע משמש רק לטיפול בפנייה שלכם</p>
 </form>
 )}
 
