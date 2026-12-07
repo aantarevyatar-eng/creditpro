@@ -48,9 +48,6 @@ const serviceSchema = {
     <div class="container hero-grid" style="align-items:start">
       <div class="prose">
         <p>{service.intro}</p>
-        {service.slug === 'financial-consulting' && (
-          <p class="tldr">רוצים לראות מספרים? <a href="/tools/loan-consolidation-calculator/">נסו את מחשבון איחוד ההלוואות</a>, תוך דקה תדעו אם זה משתלם לכם.</p>
-        )}
         {service.details?.map((d) => (
           <>
             <h2>{d.h}</h2>

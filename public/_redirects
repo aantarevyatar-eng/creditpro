@@ -2,3 +2,5 @@
 /services/business-credit/ /services/financial-consulting/ 301
 /services/credit-score/ /services/bdi/ 301
 /services/debt-settlement/ /services/execution-debt-settlement/ 301
+/tools/loan-consolidation-calculator/ /services/financial-consulting/ 301
+/blog/loan-consolidation-guide/ /blog/ 301
