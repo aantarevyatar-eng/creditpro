@@ -5,7 +5,7 @@
 //   CRM_INTAKE_URL (לא חובה), כתובת הבסיס של ה-CRM
 //   CRM_LEAD_SECRET (לא חובה), המפתח מהגדרות ה-CRM
 
-const TOPICS = ['איחוד הלוואות', 'הסדרי חובות', 'אשראי לעסקים', 'שיפור דירוג אשראי', 'משהו אחר'];
+const TOPICS = ['הסדרי חובות', 'אשראי לעסקים', 'שיפור דירוג אשראי', 'משהו אחר'];
 const str = (v, max) => String(v ?? '').trim().slice(0, max);
 
 export async function onRequestPost({ request, env }) {

@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import ReportExample from '../../components/ReportExample.astro';
-import ExampleCard from '../../components/ExampleCard.astro';
 import FinalCta from '../../components/FinalCta.astro';
 import Faq from '../../components/Faq.astro';
 import { SITE } from '../../consts';
@@ -18,7 +17,6 @@ const { service } = Astro.props as { service: Service };
 const related = await getCollection('blog', ({ data }) => !data.draft && data.service === service.slug);
 
 const isBdi = service.slug === 'bdi';
-const isConsulting = service.slug === 'financial-consulting';
 const details = service.details ?? [];
 const serviceSchema = {
   '@context': 'https://schema.org',
@@ -85,21 +83,14 @@ const serviceSchema = {
 
   <section class="section" id="process">
     <div class="container">
-      {isBdi || isConsulting ? (
+      {isBdi ? (
         <div class="svc-process">
           <div>
             <p class="eyebrow">התהליך</p>
             <h2>איך זה עובד אצלנו</h2>
             <ol class="num-list">{service.steps.map((x) => <li>{x}</li>)}</ol>
           </div>
-          {isBdi ? (
-            <ReportExample tally={false} />
-          ) : (
-            <div>
-              <ExampleCard />
-              <p class="meta" style="margin:20px 0 0">רוצים לראות מספרים? <a href="/tools/loan-consolidation-calculator/">נסו את מחשבון איחוד ההלוואות</a>, תוך דקה תדעו אם זה משתלם לכם.</p>
-            </div>
-          )}
+          <ReportExample tally={false} />
         </div>
       ) : (
         <>
