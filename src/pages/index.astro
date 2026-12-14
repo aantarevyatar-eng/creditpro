@@ -67,7 +67,7 @@ const firstName = SITE.owner.name.split(' ')[0];
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <span class="chip chip-gold">ייעוץ אשראי ופתרונות חוב</span>
+        <span class="chip chip-accent">ייעוץ אשראי ופתרונות חוב</span>
         <h1 class="hero-title">סורבתם להלוואה, לכרטיס אשראי או למשכנתא?</h1>
         <p class="hero-lead">נבדוק איתכם את דוח האשראי, נסביר מה עומד מאחורי הסירוב, ונבנה תוכנית מסודרת: תיקון נתונים שגויים בBDI, ייעוץ פיננסי, סגירת תיקי הוצאה לפועל והסדרי חוב.</p>
         <div class="hero-form" id="lead">
@@ -169,7 +169,7 @@ const firstName = SITE.owner.name.split(' ')[0];
       <ol class="process-steps">
         {STEPS.map((s) => (
           <li class="pstep">
-            <h3>{s.t} {s.tag && <span class="chip chip-gold">{s.tag}</span>}</h3>
+            <h3>{s.t} {s.tag && <span class="chip chip-accent">{s.tag}</span>}</h3>
             <p>{s.d}</p>
           </li>
         ))}
@@ -191,7 +191,7 @@ const firstName = SITE.owner.name.split(' ')[0];
           <img src={SITE.ownerPhoto} alt={SITE.owner.name} width="440" height="524" loading="lazy" decoding="async" />
         ) : (
           <div class="portrait-brand" aria-hidden="true">
-            <img src="/logo-cp-gold.png" alt="" width="96" height="103" loading="lazy" decoding="async" />
+            <img src="/logo-cp-light.png" alt="" width="96" height="103" loading="lazy" decoding="async" />
             <span>CREDIT PREMIUM</span>
           </div>
         )}
@@ -236,7 +236,7 @@ const firstName = SITE.owner.name.split(' ')[0];
         <div class="grid grid-3">
           {posts.map((p) => (
             <a class="card" href={`/blog/${p.id}/`}>
-              <span class="chip chip-gold">מדריך</span>
+              <span class="chip chip-accent">מדריך</span>
               <h3>{p.data.title}</h3>
               <p>{p.data.description}</p>
               <span class="more">לקריאה <Icon name="arrow" size={18} /></span>

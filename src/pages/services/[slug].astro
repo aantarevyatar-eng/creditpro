@@ -45,7 +45,7 @@ const serviceSchema = {
       <nav class="breadcrumbs" aria-label="פירורי לחם"><a href="/">בית</a> / <a href="/services/">שירותים</a> / {service.title}</nav>
       <div class="svc-hero-main">
         <div>
-          <span class="chip chip-gold">{service.ref}</span>
+          <span class="chip chip-accent">{service.ref}</span>
           <h1>{service.title}</h1>
           <p class="lead">{service.intro}</p>
           <div class="svc-actions">
@@ -127,7 +127,7 @@ const serviceSchema = {
         <div class="grid grid-3">
           {related.slice(0, 3).map((p) => (
             <a class="card" href={`/blog/${p.id}/`}>
-              <span class="chip chip-gold">מדריך</span>
+              <span class="chip chip-accent">מדריך</span>
               <h3>{p.data.title}</h3>
               <p>{p.data.description}</p>
               <span class="more">לקריאה <Icon name="arrow" size={18} /></span>
