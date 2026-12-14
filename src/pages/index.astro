@@ -36,28 +36,18 @@ const SITUATIONS = [
 
 // מקטע הכנות: נשען על דף ההתחייבויות ועל השאלות הנפוצות
 const WE_DO = [
-  'מזמינים איתכם את דוח נתוני האשראי ומנתחים אותו שורה אחר שורה',
-  'מגישים בקשות תיקון לנתונים שגויים, כפולים או לא מעודכנים, בהתאם לחוק',
-  'מנהלים משא ומתן מול הזוכים ומגישים בקשות לרשם ההוצאה לפועל',
-  'נותנים הצעה כתובה וברורה לפני שמתחילים: מה כלול, כמה זה עולה ומתי משלמים',
+  'מנתחים איתכם את דוח נתוני האשראי, שורה אחר שורה',
+  'מגישים בקשות תיקון לנתונים שגויים, כפולים או לא מעודכנים',
+  'מנהלים משא ומתן מול הזוכים בהוצאה לפועל',
+  'נותנים הצעה כתובה וברורה לפני שמתחילים',
 ];
-const NOT_PROMISED = [
-  ['"מחיקת BDI"', 'נתון נכון ומעודכן אינו נמחק לפי בקשה. מתקנים רק מה ששגוי.'],
-  ['דירוג שיהפוך לירוק', 'התוצאה תלויה בנתונים עצמם ובתשובת הגורמים המוסמכים.'],
-  ['אישור הלוואה או משכנתא', 'ההחלטה היא של הבנק. אנחנו מכינים תיק מסודר.'],
-  ['שכל תיק ישן ייסגר', 'כל תיק נבחן לגופו, וההחלטה היא של רשם ההוצאה לפועל.'],
-];
+// ההסבר המלא לכל שורה נמצא בדף ההתחייבויות ובשאלות הנפוצות
+const NOT_PROMISED = ['"מחיקת BDI"', 'דירוג שיהפוך לירוק', 'אישור הלוואה או משכנתא', 'שכל תיק ישן ייסגר'];
 const STEPS = [
-  { t: 'שיחת היכרות', d: 'מבינים את המצב ואת המטרה, ללא עלות.', tag: 'ללא עלות' },
+  { t: 'שיחת היכרות', d: 'מבינים את המצב ואת המטרה.', tag: 'ללא עלות' },
   { t: 'מיפוי ואבחון', d: 'אוספים את כל הנתונים: הלוואות, חובות, הכנסות והוצאות.' },
   { t: 'תוכנית פעולה', d: 'מציגים פתרון ברור עם מספרים, לפני שמתחילים.' },
   { t: 'ביצוע וליווי', d: 'פועלים מול הבנקים והנושים ומלווים עד הסוף.' },
-];
-const VALUES = [
-  ['שקיפות', 'מציגים את המספרים המלאים לפני כל החלטה.'],
-  ['בלי הבטחות ריקות', 'אומרים בכנות מה אפשרי ומה לא.'],
-  ['יועץ אחד, קשר ישיר', 'מהשיחה הראשונה ועד הסוף, אתם מדברים איתי.'],
-  ['נוח לכם', `ב${SITE.area}: ${SITE.serviceMode}.`],
 ];
 const QUOTE = 'אצלי מדברים ישירות עם היועץ, לא עם מוקד.';
 const bio = SITE.owner.bio.replace(QUOTE, '').trim();
@@ -68,7 +58,7 @@ const firstName = SITE.owner.name.split(' ')[0];
     <div class="container hero-inner">
       <div class="hero-copy">
         <h1 class="hero-title">סורבתם להלוואה, לכרטיס אשראי או למשכנתא?</h1>
-        <p class="hero-lead">נבדוק איתכם את דוח האשראי, נסביר מה עומד מאחורי הסירוב, ונבנה תוכנית מסודרת: תיקון נתונים שגויים בBDI, ייעוץ פיננסי, סגירת תיקי הוצאה לפועל והסדרי חוב.</p>
+        <p class="hero-lead">נבדוק איתכם את דוח האשראי, נסביר מה עומד מאחורי הסירוב, ונבנה תוכנית מסודרת.</p>
         <div class="hero-form" id="lead">
           <LeadForm inline />
         </div>
@@ -78,7 +68,7 @@ const firstName = SITE.owner.name.split(' ')[0];
           <li><Icon name="tick" size={16} stroke={2.5} /> מחיר שקוף, בלי הבטחות שווא</li>
         </ul>
       </div>
-      <ReportExample />
+      <ReportExample compact />
     </div>
   </section>
 
@@ -114,7 +104,6 @@ const firstName = SITE.owner.name.split(' ')[0];
           <div class="situation-service">
             <span class="situation-label">מה אנחנו עושים</span>
             <h3>{s.title}</h3>
-            <p>{s.short}</p>
             <span class="chip">{s.ref}</span>
           </div>
           <span class="link-arrow">לפרטים <Icon name="arrow" size={18} /></span>
@@ -127,7 +116,6 @@ const firstName = SITE.owner.name.split(' ')[0];
     <div class="container">
       <div class="section-head">
         <h2>מה אנחנו עושים, ומה אף אחד לא יכול להבטיח</h2>
-        <p>בתחום שיש בו לא מעט הבטחות גדולות, אלה הדברים שאנחנו מתחייבים אליהם, בכתב.</p>
       </div>
       <div class="honesty-grid">
         <div class="h-card solid">
@@ -139,7 +127,7 @@ const firstName = SITE.owner.name.split(' ')[0];
         <div class="h-card outline">
           <div class="h-card-head"><span class="h-mark no"><Icon name="x" size={20} stroke={2.5} /></span><h3 class="h-serif">מה אף גורם רציני לא יבטיח</h3></div>
           <ul class="h-list no">
-            {NOT_PROMISED.map(([a, b]) => <li><Icon name="x" size={18} stroke={2.5} /> <span><b>{a}</b><small>{b}</small></span></li>)}
+            {NOT_PROMISED.map((x) => <li><Icon name="x" size={18} stroke={2.5} /> <span>{x}</span></li>)}
           </ul>
         </div>
       </div>
@@ -172,7 +160,6 @@ const firstName = SITE.owner.name.split(' ')[0];
       <div class="pricing-strip">
         <h3>איך התמחור עובד<small>בלי הפתעות בדרך</small></h3>
         <ul class="tick-list">
-          <li><Icon name="tick" size={18} stroke={2.5} /> שיחת היכרות ללא עלות וללא התחייבות</li>
           <li><Icon name="tick" size={18} stroke={2.5} /> הצעה כתובה לפני שמתחילים: מה כלול, כמה זה עולה ומתי משלמים</li>
         </ul>
       </div>
@@ -186,7 +173,7 @@ const firstName = SITE.owner.name.split(' ')[0];
           <img src={SITE.ownerPhoto} alt={SITE.owner.name} width="440" height="524" loading="lazy" decoding="async" />
         ) : (
           <div class="portrait-brand" aria-hidden="true">
-            <img src="/logo-cp-gold.png" alt="" width="96" height="103" loading="lazy" decoding="async" />
+            <i class="logo-mark-tint"></i>
             <span>CREDIT PREMIUM</span>
           </div>
         )}
@@ -195,9 +182,6 @@ const firstName = SITE.owner.name.split(' ')[0];
         <h2 class="about-quote">{QUOTE}</h2>
         <p class="about-name"><b>{SITE.owner.name}</b>{SITE.owner.title}</p>
         <p class="about-bio">{bio}</p>
-        <div class="values">
-          {VALUES.map(([t, d]) => <div><b>{t}</b><span>{d}</span></div>)}
-        </div>
         <a class="link-arrow" href="/about/">להכיר את {firstName} <Icon name="arrow" size={18} /></a>
       </div>
     </div>
@@ -229,7 +213,6 @@ const firstName = SITE.owner.name.split(' ')[0];
           {posts.map((p) => (
             <a class="card" href={`/blog/${p.id}/`}>
               <h3>{p.data.title}</h3>
-              <p>{p.data.description}</p>
               <span class="more">לקריאה <Icon name="arrow" size={18} /></span>
             </a>
           ))}

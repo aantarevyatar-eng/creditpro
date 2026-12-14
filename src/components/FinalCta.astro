@@ -1,5 +1,5 @@
 ---
-// מקטע הסיום: מה קורה אחרי שמשאירים פרטים + טופס הפנייה המלא.
+// מקטע הסיום: כותרת, שורה אחת, דרכי קשר וטופס הפנייה המלא.
 import { SITE } from '../consts';
 import Icon from './Icon.astro';
 import LeadForm from './LeadForm.astro';
@@ -16,16 +16,11 @@ const {
     <div>
       <h2>{heading}</h2>
       <p class="lead">{text}</p>
-      <ol class="next-steps">
-        <li>משאירים פרטים, וחוזרים אליכם בהקדם בשעות הפעילות</li>
-        <li>שיחת היכרות ללא עלות וללא התחייבות</li>
-        <li>אומרים בכנות אם ואיך אפשר לעזור</li>
-      </ol>
       <ul class="contact-lines">
         {SITE.emailActive && <li><Icon name="mail" size={18} /> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
         <li><Icon name="clock" size={18} /> {SITE.hours}</li>
       </ul>
     </div>
-    <LeadForm heading={formHeading} />
+    <LeadForm heading={formHeading} sub={false} />
   </div>
 </section>

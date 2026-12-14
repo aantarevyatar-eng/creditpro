@@ -1,6 +1,10 @@
 ---
-// מונוגרמת CP של המותג (מתוך קובץ הלוגו), navy לרקע בהיר, light לרקע כהה
+// מונוגרמת CP של המותג (מתוך קובץ הלוגו).
+// gold: צורת הלוגו נצבעת בזהב של האתר (--gold-400) דרך mask, כך שהיא תמיד תואמת לכפתורים ולהדגשות.
+// navy / light: קובץ התמונה המקורי, לרקע בהיר / כהה.
 interface Props { size?: number; variant?: 'gold' | 'navy' | 'light' }
 const { size = 46, variant = 'gold' } = Astro.props;
 ---
-<img class="logo-mark-img" src={`/logo-cp-${variant}.png`} alt="" width={Math.round(size * 0.937)} height={size} decoding="async" />
+{variant === 'gold'
+  ? <span class="logo-mark-img logo-mark-tint" aria-hidden="true"></span>
+  : <img class="logo-mark-img" src={`/logo-cp-${variant}.png`} alt="" width={Math.round(size * 0.937)} height={size} decoding="async" />}

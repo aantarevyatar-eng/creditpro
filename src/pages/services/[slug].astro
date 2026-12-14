@@ -18,6 +18,10 @@ const related = await getCollection('blog', ({ data }) => !data.draft && data.se
 
 const isBdi = service.slug === 'bdi';
 const details = service.details ?? [];
+// המשפט הראשון של הפתיח נשאר בראש העמוד; שאר הפתיח יורד למקטע שמתחתיו, כדי שהמסך הראשון יהיה קצר.
+const [introFirst, ...introRest] = service.intro.split(/(?<=\.)\s+/);
+const leadFirst = details.length > 0 ? introFirst : service.intro;
+const leadRest = details.length > 0 ? introRest.join(' ') : '';
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -46,7 +50,7 @@ const serviceSchema = {
       <div class="svc-hero-main">
         <div>
           <h1>{service.title}</h1>
-          <p class="lead">{service.intro}</p>
+          <p class="lead">{leadFirst}</p>
           <div class="svc-actions">
             <a class="btn" href="#contact">לבדיקה ללא עלות <Icon name="arrow" size={20} /></a>
             <a class="btn btn-ghost" href="#process">איך זה עובד</a>
@@ -65,6 +69,7 @@ const serviceSchema = {
       <div class="container">
         <div class="section-head">
           <h2>{isBdi ? 'מה אפשר לתקן, ומה לא' : 'מה כדאי לדעת לפני שמתחילים'}</h2>
+          {leadRest && <p>{leadRest}</p>}
         </div>
         <div class={`detail-grid n${details.length}`}>
           {details.map((d) => (

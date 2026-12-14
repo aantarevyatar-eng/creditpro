@@ -1,8 +1,8 @@
 ---
 import { SITE } from '../consts';
 import Icon from './Icon.astro';
-interface Props { heading?: string; inline?: boolean; cta?: string }
-const { heading = 'בדיקת מצב ראשונית, ללא עלות', inline = false, cta = 'לבדיקה ללא עלות' } = Astro.props;
+interface Props { heading?: string; inline?: boolean; cta?: string; sub?: boolean }
+const { heading = 'בדיקת מצב ראשונית, ללא עלות', inline = false, cta = 'לבדיקה ללא עלות', sub = true } = Astro.props;
 const uid = 'lf' + Math.random().toString(36).slice(2, 7);
 ---
 {inline ? (
@@ -25,7 +25,7 @@ const uid = 'lf' + Math.random().toString(36).slice(2, 7);
 ) : (
 <form class="form-card lead-form">
   <h2>{heading}</h2>
-  <p class="form-sub">ספרו לנו מה המצב, נחזור אליכם עם כיוון ברור.</p>
+  {sub && <p class="form-sub">ספרו לנו מה המצב, נחזור אליכם עם כיוון ברור.</p>}
   <div class="field">
     <label for={`${uid}-name`}>שם מלא</label>
     <input id={`${uid}-name`} name="name" required autocomplete="name" />

@@ -197,6 +197,17 @@ const path = Astro.url.pathname;
       toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
       // נגישות: Esc סוגר תפריט פתוח
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') (document.activeElement as HTMLElement)?.blur(); });
+      // בטלפון: פס "השאירו פרטים" מוסתר כל עוד טופס פנייה נראה על המסך, כדי שלא יופיעו שתי קריאות זהות לפעולה יחד
+      const bar = document.querySelector('.mobile-bar');
+      const leadForms = document.querySelectorAll('form.lead-form');
+      if (bar && leadForms.length && 'IntersectionObserver' in window) {
+        const onScreen = new Set<Element>();
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+          bar.classList.toggle('hide', onScreen.size > 0);
+        }, { threshold: 0.15 });
+        leadForms.forEach((f) => io.observe(f));
+      }
     </script>
 
     <nav class="mobile-bar" aria-label="יצירת קשר מהירה">
