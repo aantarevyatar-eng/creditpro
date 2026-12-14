@@ -45,7 +45,6 @@ const serviceSchema = {
       <nav class="breadcrumbs" aria-label="פירורי לחם"><a href="/">בית</a> / <a href="/services/">שירותים</a> / {service.title}</nav>
       <div class="svc-hero-main">
         <div>
-          <span class="chip chip-accent">{service.ref}</span>
           <h1>{service.title}</h1>
           <p class="lead">{service.intro}</p>
           <div class="svc-actions">
@@ -65,7 +64,6 @@ const serviceSchema = {
     <section class="section-tight section-soft">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">חשוב לדעת</p>
           <h2>{isBdi ? 'מה אפשר לתקן, ומה לא' : 'מה כדאי לדעת לפני שמתחילים'}</h2>
         </div>
         <div class={`detail-grid n${details.length}`}>
@@ -86,7 +84,6 @@ const serviceSchema = {
       {isBdi ? (
         <div class="svc-process">
           <div>
-            <p class="eyebrow">התהליך</p>
             <h2>איך זה עובד אצלנו</h2>
             <ol class="num-list">{service.steps.map((x) => <li>{x}</li>)}</ol>
           </div>
@@ -95,7 +92,6 @@ const serviceSchema = {
       ) : (
         <>
           <div class="section-head">
-            <p class="eyebrow">התהליך</p>
             <h2>איך זה עובד אצלנו</h2>
           </div>
           <ol class="process-steps">{service.steps.map((x) => <li class="pstep"><p class="pstep-strong">{x}</p></li>)}</ol>
@@ -107,7 +103,6 @@ const serviceSchema = {
   <section class="section-tight section-surface">
     <div class="container faq-layout">
       <div class="faq-side">
-        <p class="eyebrow">שאלות על השירות</p>
         <h2>שאלות נפוצות<span class="visually-hidden"> על {service.title}</span></h2>
       </div>
       <Faq items={service.faq} />
@@ -119,7 +114,6 @@ const serviceSchema = {
       <div class="container">
         <div class="section-head split">
           <div>
-            <p class="eyebrow">להעמיק</p>
             <h2>מדריכים בנושא</h2>
           </div>
           <a class="link-arrow side" href="/blog/">לכל המדריכים <Icon name="arrow" size={18} /></a>
@@ -127,7 +121,6 @@ const serviceSchema = {
         <div class="grid grid-3">
           {related.slice(0, 3).map((p) => (
             <a class="card" href={`/blog/${p.id}/`}>
-              <span class="chip chip-accent">מדריך</span>
               <h3>{p.data.title}</h3>
               <p>{p.data.description}</p>
               <span class="more">לקריאה <Icon name="arrow" size={18} /></span>

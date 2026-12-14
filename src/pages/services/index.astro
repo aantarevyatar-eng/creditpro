@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
 import { SERVICES } from '../../data/services';
 import { breadcrumbSchema } from '../../lib/schema';
 ---
@@ -20,7 +19,6 @@ import { breadcrumbSchema } from '../../lib/schema';
     <div class="container grid grid-2">
       {SERVICES.map((s) => (
         <a class="card" href={`/services/${s.slug}/`}>
-          <div class="card-icon"><Icon name={s.icon} size={28} /></div>
           <h2 style="font-size:1.4rem">{s.title}</h2>
           <p>{s.short}</p>
           <span class="more">לפרטים ←</span>

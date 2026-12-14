@@ -67,7 +67,6 @@ const firstName = SITE.owner.name.split(' ')[0];
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <span class="chip chip-accent">ייעוץ אשראי ופתרונות חוב</span>
         <h1 class="hero-title">סורבתם להלוואה, לכרטיס אשראי או למשכנתא?</h1>
         <p class="hero-lead">נבדוק איתכם את דוח האשראי, נסביר מה עומד מאחורי הסירוב, ונבנה תוכנית מסודרת: תיקון נתונים שגויים בBDI, ייעוץ פיננסי, סגירת תיקי הוצאה לפועל והסדרי חוב.</p>
         <div class="hero-form" id="lead">
@@ -104,7 +103,6 @@ const firstName = SITE.owner.name.split(' ')[0];
     <div class="container">
       <div class="section-head split">
         <div>
-          <p class="eyebrow">מכירים את זה?</p>
           <h2>כשהמצב הכלכלי מתחיל להכביד</h2>
         </div>
         <p>ארבעה מצבים נפוצים, ומה אפשר לעשות עם כל אחד מהם.</p>
@@ -112,7 +110,6 @@ const firstName = SITE.owner.name.split(' ')[0];
       <div class="situation-cols" aria-hidden="true"><span>מה קורה אצלכם</span><span>מה אנחנו עושים</span></div>
       {SITUATIONS.map(({ pain, service: s }) => (
         <a class="situation-row" href={`/services/${s.slug}/`}>
-          <span class="situation-icon"><Icon name={s.icon} size={26} stroke={1.75} /></span>
           <p class="situation-quote h-serif">{pain}</p>
           <div class="situation-service">
             <span class="situation-label">מה אנחנו עושים</span>
@@ -129,7 +126,6 @@ const firstName = SITE.owner.name.split(' ')[0];
   <section class="section section-dark on-dark">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">בלי הבטחות שווא</p>
         <h2>מה אנחנו עושים, ומה אף אחד לא יכול להבטיח</h2>
         <p>בתחום שיש בו לא מעט הבטחות גדולות, אלה הדברים שאנחנו מתחייבים אליהם, בכתב.</p>
       </div>
@@ -163,7 +159,6 @@ const firstName = SITE.owner.name.split(' ')[0];
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">התהליך</p>
         <h2>ארבעה שלבים פשוטים</h2>
       </div>
       <ol class="process-steps">
@@ -197,7 +192,6 @@ const firstName = SITE.owner.name.split(' ')[0];
         )}
       </div>
       <div>
-        <p class="eyebrow">נעים להכיר</p>
         <h2 class="about-quote">{QUOTE}</h2>
         <p class="about-name"><b>{SITE.owner.name}</b>{SITE.owner.title}</p>
         <p class="about-bio">{bio}</p>
@@ -213,7 +207,6 @@ const firstName = SITE.owner.name.split(' ')[0];
     <section class="section section-surface">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">לקוחות מספרים</p>
           <h2>מה אומרים עלינו</h2>
         </div>
         <div class="grid grid-3">
@@ -228,7 +221,6 @@ const firstName = SITE.owner.name.split(' ')[0];
       <div class="container">
         <div class="section-head split">
           <div>
-            <p class="eyebrow">מדריכים</p>
             <h2>ידע שעוזר לקבל החלטות טובות יותר</h2>
           </div>
           <a class="link-arrow side" href="/blog/">לכל המדריכים <Icon name="arrow" size={18} /></a>
@@ -236,7 +228,6 @@ const firstName = SITE.owner.name.split(' ')[0];
         <div class="grid grid-3">
           {posts.map((p) => (
             <a class="card" href={`/blog/${p.id}/`}>
-              <span class="chip chip-accent">מדריך</span>
               <h3>{p.data.title}</h3>
               <p>{p.data.description}</p>
               <span class="more">לקריאה <Icon name="arrow" size={18} /></span>
@@ -250,7 +241,6 @@ const firstName = SITE.owner.name.split(' ')[0];
   <section class="section section-surface">
     <div class="container faq-layout">
       <div class="faq-side">
-        <p class="eyebrow">לפני שמתחילים</p>
         <h2>שאלות נפוצות</h2>
         <p>לא מצאתם תשובה? ספרו לנו מה המצב ונחזור אליכם.</p>
         <a class="link-arrow" href="/contact/">דברו איתנו <Icon name="arrow" size={18} /></a>
