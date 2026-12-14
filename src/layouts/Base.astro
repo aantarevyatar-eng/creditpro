@@ -67,7 +67,7 @@ const path = Astro.url.pathname;
     <header class:list={['site-header', { overlay: overlayHeader }]}>
       <div class="container header-inner">
         <a href="/" class="logo" aria-label={`${SITE.name}, דף הבית`}>
-          <Logo variant="navy" />
+          <Logo variant="gold" />
           <span class="logo-en">Credit Premium</span>
         </a>
         <nav aria-label="ניווט ראשי" class="desk-nav">
@@ -150,7 +150,7 @@ const path = Astro.url.pathname;
     <footer class="site-footer">
       <div class="container footer-grid">
         <div>
-          <div class="logo"><Logo variant="light" /><span class="logo-en">Credit Premium</span></div>
+          <div class="logo"><Logo variant="gold" /><span class="logo-en">Credit Premium</span></div>
           <p>{SITE.tagline}</p>
           <ul class="contact-lines">
             {SITE.emailActive && <li><Icon name="mail" size={18} /> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
